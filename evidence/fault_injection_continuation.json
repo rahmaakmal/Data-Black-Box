@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "fault_run_id": "dbb_fault_injection_950c4ac36c41",
+  "recovery_run_id": "dbb_fault_injection_950c4ac36c41_recovery",
+  "target_database": "bronze_db_incident_it_20261201",
+  "notification_delivery_performed": false,
+  "test_notification_recipient": "dbb_smoke_test",
+  "persisted_dq_anomaly": {
+    "expected": "{'min': 22, 'max': 22}",
+    "actual_summary": "1 rows out of range",
+    "severity": "high",
+    "dataset_run_status": "anomaly",
+    "anomaly_count": 1,
+    "error_count": 0
+  },
+  "restored_value_before_continuation": 22,
+  "incident_ingestion": {
+    "processed_anomalies": 1,
+    "incidents_created": 1,
+    "existing_incidents_reused": 0,
+    "incident_ids": [
+      139
+    ],
+    "evidence_links": 1,
+    "notifications_enqueued": 1,
+    "notification_ids": [
+      207
+    ],
+    "test_recipient_pending_count": 1
+  },
+  "downstream_processing": [
+    {
+      "incident_id": 139,
+      "rca_return_type": "dict",
+      "impact_return_type": "dict",
+      "physical_verification_return_type": "dict",
+      "report_return_type": "dict"
+    }
+  ],
+  "recovery_dq": {
+    "exit_code": 0,
+    "status": "clean",
+    "errors": 0,
+    "target_inverter_anomalies": 0
+  },
+  "restoration": "PASS",
+  "restored_value": 22,
+  "operations_queue_preserved": true
+}

@@ -1,0 +1,51 @@
+{
+  "created_at_utc": "2026-12-02T17:13:03.242562+00:00",
+  "target_database": "bronze_db_incident_it_20261201",
+  "target_dataset": "gold.daily_generation",
+  "target_key": {
+    "plant_id": "4135001",
+    "event_date": "2020-05-15"
+  },
+  "original_value": 22,
+  "injected_value": 21,
+  "notification_delivery_performed": false,
+  "operations_queue_changed": false,
+  "status": "FAILED",
+  "fault_run_id": "dbb_fault_injection_950c4ac36c41",
+  "recovery_run_id": "dbb_fault_injection_950c4ac36c41_recovery",
+  "operations_queue_before": [
+    [
+      "pending",
+      82
+    ]
+  ],
+  "fault_dq_summary": {
+    "run_id": "dbb_fault_injection_950c4ac36c41",
+    "anomalies": 1,
+    "errors": 0,
+    "skipped_required": [],
+    "skipped_optional": [],
+    "datasets": {
+      "gold.daily_generation": {
+        "anomalies": 1,
+        "errors": 0,
+        "status": "anomaly"
+      },
+      "gold.daily_weather": {
+        "anomalies": 0,
+        "errors": 0,
+        "status": "clean"
+      },
+      "gold.daily_plant_performance": {
+        "anomalies": 0,
+        "errors": 0,
+        "status": "clean"
+      }
+    },
+    "blocking_anomalies": 1,
+    "status": "failed"
+  },
+  "fault_dq_exit_code": 2,
+  "restoration": "PASS",
+  "error": "ValueError: could not convert string to float: '1 rows out of range'"
+}

@@ -1,35 +1,27 @@
-# Data-Black-Box
+# Incident Intelligence
 
-## Project Overview
-Data Black Box is a Data Incident Detection, Investigation, and Root Cause Analysis Platform.
+Owner: Person 4
+Project: Solar Plants Data Black Box
 
-The platform detects data quality issues, tracks incidents, and helps investigate their possible root causes.
+## Scope
 
-## Dataset
-Solar Power Generation Data
-
-Source: https://www.kaggle.com/datasets/anikannal/solar-power-generation-data
-
-## Technology Stack
-- Python
-- SQL
-- PostgreSQL
-- Apache Spark
-- Apache Kafka
-- Apache Airflow
-- Docker
-- Grafana
-
-## Main Components
-- Data Ingestion
-- Data Processing
-- Data Quality Checks
-- Fault Injection
+- Logical and Runtime Data Lineage
 - Root Cause Analysis
-- Incident Tracking and Visualization
+- Evidence Scoring
+- Impact Analysis
+- Incident Management and Audit History
+- Incident Reporting
+- Notification Outbox and Telegram Integration
 
-## Team Collaboration
-All team members will contribute through this GitHub repository.
+## Shared Configuration
 
-## Project Status
-Initial setup and repository organization.
+The authoritative logical lineage configuration is maintained at:
+
+../data_quality/config/lineage.yaml
+
+Do not create a second independent copy of this configuration.
+
+## Security
+
+Database credentials must be supplied through environment configuration.
+Never store passwords, tokens, or Telegram secrets in source code.
