@@ -1,0 +1,347 @@
+﻿from datetime import datetime
+import json
+import logging
+import os
+import sys
+
+import docker
+import psycopg2
+from airflow.sdk import dag, task, get_current_context
+
+
+# Compatible with the current Docker setup.
+# Configure credentials through environment variables before final handoff.
+DB_CONFIG = {
+    "host": os.getenv(
+        "PROJECT_POSTGRES_HOST",
+        "arwa_shahd_integrated-postgres-1",
+    ),
+    "port": int(os.getenv("PROJECT_POSTGRES_PORT", "5432")),
+    "dbname": os.getenv("PROJECT_POSTGRES_DB", "bronze_db"),
+    "user": os.getenv("PROJECT_POSTGRES_USER", "shahd"),
+    "password": os.getenv(
+        "PROJECT_POSTGRES_PASSWORD",
+        "local_review_password",
+    ),
+}
+
+SPARK_CONTAINER = os.getenv(
+    "SPARK_CONTAINER",
+    "arwa_shahd_integrated-spark-etl-1",
+)
+
+SPARK_SCRIPT = "/app/silver_gold_etl_solar.py"
+SPARK_REPORT_PATH = "/app/reports/airflow_dry_run_report.json"
+
+DATA_QUALITY_PATH = os.getenv(
+    "DATA_QUALITY_PATH",
+    "/opt/airflow/data_quality",
+)
+
+EXPECTED_OUTPUTS = {
+    "silver.generation_clean",
+    "silver.weather_clean",
+    "silver.rejected_records",
+    "gold.daily_generation",
+    "gold.daily_weather",
+    "gold.daily_plant_performance",
+}
+
+CRITICAL_SPARK_CHECKS = (
+    "bronze_reconciliation_passed",
+    "no_duplicate_silver_keys_passed",
+)
+
+
+@dag(
+    dag_id="data_black_box_pipeline",
+    start_date=datetime(2026, 1, 1),
+    schedule=None,
+    catchup=False,
+    tags=[
+        "data-black-box",
+        "integration",
+        "spark",
+        "data-quality",
+    ],
+)
+def data_black_box_pipeline():
+
+    @task
+    def check_bronze():
+        """Check the exact Bronze source table used by Spark."""
+
+        conn = psycopg2.connect(**DB_CONFIG)
+
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "SELECT COUNT(*) FROM bronze.bronze_records"
+                )
+
+                bronze_count = cursor.fetchone()[0]
+
+            logging.info(
+                "Bronze source contains %s rows",
+                bronze_count,
+            )
+
+            if bronze_count is None or bronze_count <= 0:
+                raise ValueError("Bronze source table is empty")
+
+            return int(bronze_count)
+
+        finally:
+            conn.close()
+
+    @task
+    def run_spark_dry_run():
+        """Run Spark without --write and retrieve its JSON report."""
+
+        client = docker.from_env()
+
+        try:
+            container = client.containers.get(SPARK_CONTAINER)
+            container.reload()
+
+            if container.status != "running":
+                raise RuntimeError(
+                    f"Spark container is not running: {SPARK_CONTAINER}"
+                )
+
+            command = [
+                "/opt/spark/bin/spark-submit",
+                SPARK_SCRIPT,
+                "--report-path",
+                SPARK_REPORT_PATH,
+            ]
+
+            logging.info(
+                "Starting Spark in DRY-RUN mode. "
+                "The --write flag is intentionally not supplied."
+            )
+
+            result = container.exec_run(
+                cmd=command,
+                stdout=True,
+                stderr=True,
+                demux=False,
+            )
+
+            output = result.output.decode(
+                "utf-8",
+                errors="replace",
+            )
+
+            if output:
+                logging.info("Spark output:\n%s", output)
+
+            if result.exit_code != 0:
+                raise RuntimeError(
+                    "Spark ETL failed with exit code "
+                    f"{result.exit_code}"
+                )
+
+            # Docker exec returns stdout directly to this Airflow task.
+            # A shared volume is not required for report retrieval.
+            report_result = container.exec_run(
+                cmd=["cat", SPARK_REPORT_PATH],
+                stdout=True,
+                stderr=True,
+                demux=False,
+            )
+
+            report_text = report_result.output.decode(
+                "utf-8",
+                errors="replace",
+            )
+
+            if report_result.exit_code != 0:
+                raise RuntimeError(
+                    "Could not read Spark QA report: "
+                    f"{report_text}"
+                )
+
+            try:
+                report = json.loads(report_text)
+
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    "Spark QA report is not valid JSON"
+                ) from exc
+
+            if not isinstance(report, dict):
+                raise ValueError(
+                    "Spark QA report must be a JSON object"
+                )
+
+            logging.info(
+                "Retrieved Spark QA report generated at %s",
+                report.get("generated_at_utc", "unknown"),
+            )
+
+            return report
+
+        finally:
+            client.close()
+
+    @task
+    def validate_outputs(bronze_count, spark_report):
+        """Validate the current Spark report, not old database counts."""
+
+        if not isinstance(spark_report, dict):
+            raise ValueError(
+                "Spark QA report is missing or invalid"
+            )
+
+        checks = spark_report.get("checks")
+
+        if not isinstance(checks, dict):
+            raise ValueError(
+                "Spark QA report is missing the checks object"
+            )
+
+        failed_checks = [
+            check_name
+            for check_name in CRITICAL_SPARK_CHECKS
+            if checks.get(check_name) is not True
+        ]
+
+        if failed_checks:
+            raise ValueError(
+                "Spark critical QA checks failed: "
+                + ", ".join(failed_checks)
+            )
+
+        by_topic = spark_report.get("by_topic")
+
+        if not isinstance(by_topic, list) or not by_topic:
+            raise ValueError(
+                "Spark report has no topic reconciliation results"
+            )
+
+        unbalanced_topics = []
+
+        for row in by_topic:
+
+            if not isinstance(row, dict):
+                unbalanced_topics.append("<invalid-row>")
+                continue
+
+            if row.get("balanced") is not True:
+                unbalanced_topics.append(
+                    str(row.get("topic", "<unknown>"))
+                )
+
+        if unbalanced_topics:
+            raise ValueError(
+                "Bronze reconciliation failed for: "
+                + ", ".join(unbalanced_topics)
+            )
+
+        if spark_report.get("small_input_warning"):
+            logging.warning(
+                "Small input warning: %s",
+                spark_report["small_input_warning"],
+            )
+
+        logging.info(
+            "Spark DRY-RUN validation passed. "
+            "Bronze source rows: %d. "
+            "No Silver/Gold database tables were written in DRY-RUN mode.",
+            bronze_count,
+        )
+
+        return {
+            "bronze_rows": bronze_count,
+            "checks": checks,
+            "generated_at_utc": spark_report.get(
+                "generated_at_utc"
+            ),
+        }
+
+    @task
+    def run_data_quality_checks():
+        """Run Hana checks against the tables currently in PostgreSQL."""
+
+        if not os.path.isdir(DATA_QUALITY_PATH):
+            raise FileNotFoundError(
+                "Data Quality Engine directory not found: "
+                f"{DATA_QUALITY_PATH}"
+            )
+
+        if DATA_QUALITY_PATH not in sys.path:
+            sys.path.insert(0, DATA_QUALITY_PATH)
+
+        from runner import run_checks
+
+        context = get_current_context()
+        run_id = context["run_id"]
+
+        logging.info(
+            "Starting Hana data-quality checks. Run ID: %s",
+            run_id,
+        )
+
+        logging.warning(
+            "Scope clarification: Hana checks inspect tables currently "
+            "stored in PostgreSQL. Spark is in DRY-RUN mode, so these "
+            "checks do not validate newly written Silver/Gold outputs."
+        )
+
+        result = run_checks(
+            "all",
+            run_id=run_id,
+        )
+
+        if not isinstance(result, dict):
+            raise ValueError(
+                f"Unexpected Data Quality result: {result!r}"
+            )
+
+        logging.info(
+            "Hana data-quality results: %s",
+            result,
+        )
+
+        status = result.get("status")
+        errors = result.get("errors", 0)
+        skipped_required_raw = result.get("skipped_required", 0)
+        skipped_required = (
+            len(skipped_required_raw)
+            if isinstance(skipped_required_raw, list)
+            else skipped_required_raw
+        )
+
+        if status not in {"clean", "anomalies", "failed"}:
+            raise ValueError(f"Invalid Data Quality status: {status!r}")
+
+        for name, count in (
+            ("errors", errors),
+            ("skipped_required", skipped_required),
+        ):
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                raise ValueError(f"Invalid {name} count: {count!r}")
+
+        if status == "failed" or errors > 0 or skipped_required > 0:
+            raise ValueError(
+                f"Data Quality Engine reported failures: {result}"
+            )
+        return result
+
+    bronze_count = check_bronze()
+
+    spark_report = run_spark_dry_run()
+
+    validation_result = validate_outputs(
+        bronze_count,
+        spark_report,
+    )
+
+    quality_result = run_data_quality_checks()
+
+    validation_result >> quality_result
+
+
+data_black_box_pipeline()
+
