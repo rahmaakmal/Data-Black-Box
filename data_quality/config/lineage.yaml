@@ -1,0 +1,15 @@
+﻿edges:
+  - {source: bronze.plant1_generation, target: silver.plant1_generation}
+  - {source: bronze.plant2_generation, target: silver.plant2_generation}
+  - {source: bronze.plant1_weather, target: silver.plant1_weather}
+  - {source: bronze.plant2_weather, target: silver.plant2_weather}
+  - {source: bronze.plant1_generation, target: silver.rejected_plant1_generation}
+  - {source: bronze.plant2_generation, target: silver.rejected_plant2_generation}
+  - {source: bronze.plant1_weather, target: silver.rejected_plant1_weather}
+  - {source: bronze.plant2_weather, target: silver.rejected_plant2_weather}
+  - {source: silver.plant1_generation, target: gold.daily_generation}
+  - {source: silver.plant2_generation, target: gold.daily_generation}
+  - {source: silver.plant1_weather, target: gold.daily_weather}
+  - {source: silver.plant2_weather, target: gold.daily_weather}
+  - {source: gold.daily_generation, target: gold.daily_plant_performance}
+  - {source: gold.daily_weather, target: gold.daily_plant_performance}

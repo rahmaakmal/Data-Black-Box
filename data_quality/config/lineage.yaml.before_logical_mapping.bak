@@ -1,0 +1,8 @@
+﻿edges:
+  - {source: bronze.bronze_records, target: silver.generation_clean}
+  - {source: bronze.bronze_records, target: silver.weather_clean}
+  - {source: bronze.bronze_records, target: silver.rejected_records}
+  - {source: silver.generation_clean, target: gold.daily_generation}
+  - {source: silver.weather_clean, target: gold.daily_weather}
+  - {source: gold.daily_generation, target: gold.daily_plant_performance}
+  - {source: gold.daily_weather, target: gold.daily_plant_performance}

@@ -1,0 +1,467 @@
+datasets:
+  # ---------- BRONZE (JSONB, uppercase keys) ----------
+  - name: bronze.plant1_generation
+    layer: bronze
+    source_table: bronze.bronze_records
+    topic_filter: solar-plant-1-generation
+    key_columns: [DATE_TIME, SOURCE_KEY]
+    freshness_col: ingested_at
+    columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    numeric_columns: [DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    expected_types: {record_data: jsonb}
+  - name: bronze.plant2_generation
+    layer: bronze
+    source_table: bronze.bronze_records
+    topic_filter: solar-plant-2-generation
+    key_columns: [DATE_TIME, SOURCE_KEY]
+    freshness_col: ingested_at
+    columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    numeric_columns: [DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    expected_types: {record_data: jsonb}
+  - name: bronze.plant1_weather
+    layer: bronze
+    source_table: bronze.bronze_records
+    topic_filter: solar-plant-1-weather
+    key_columns: [DATE_TIME]
+    freshness_col: ingested_at
+    columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    numeric_columns: [AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    expected_types: {record_data: jsonb}
+  - name: bronze.plant2_weather
+    layer: bronze
+    source_table: bronze.bronze_records
+    topic_filter: solar-plant-2-weather
+    key_columns: [DATE_TIME]
+    freshness_col: ingested_at
+    columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    numeric_columns: [AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    expected_types: {record_data: jsonb}
+
+  # ---------- SILVER (typed, lowercase, filtered by topic) ----------
+  - name: silver.plant1_generation
+    layer: silver
+    source_table: silver.generation_clean
+    topic_filter: solar-plant-1-generation
+    key_columns: [plant_id, source_key, event_time]
+    freshness_col: ingested_at
+    columns: [event_time, plant_id, source_key, dc_power, ac_power, daily_yield, total_yield]
+    numeric_columns: [dc_power, ac_power, daily_yield, total_yield]
+    expected_types: {bronze_id: bigint, topic: text, ingested_at: timestamp, plant_id: text, source_key: text, event_time: timestamp, dc_power: "double precision", ac_power: "double precision", daily_yield: "double precision", total_yield: "double precision", updated_at: timestamp}
+  - name: silver.plant2_generation
+    layer: silver
+    source_table: silver.generation_clean
+    topic_filter: solar-plant-2-generation
+    key_columns: [plant_id, source_key, event_time]
+    freshness_col: ingested_at
+    columns: [event_time, plant_id, source_key, dc_power, ac_power, daily_yield, total_yield]
+    numeric_columns: [dc_power, ac_power, daily_yield, total_yield]
+    expected_types: {bronze_id: bigint, topic: text, ingested_at: timestamp, plant_id: text, source_key: text, event_time: timestamp, dc_power: "double precision", ac_power: "double precision", daily_yield: "double precision", total_yield: "double precision", updated_at: timestamp}
+  - name: silver.plant1_weather
+    layer: silver
+    source_table: silver.weather_clean
+    topic_filter: solar-plant-1-weather
+    key_columns: [plant_id, source_key, event_time]
+    freshness_col: ingested_at
+    columns: [event_time, plant_id, source_key, ambient_temperature, module_temperature, irradiation]
+    numeric_columns: [ambient_temperature, module_temperature, irradiation]
+    expected_types: {bronze_id: bigint, topic: text, ingested_at: timestamp, plant_id: text, source_key: text, event_time: timestamp, ambient_temperature: "double precision", module_temperature: "double precision", irradiation: "double precision", updated_at: timestamp}
+  - name: silver.plant2_weather
+    layer: silver
+    source_table: silver.weather_clean
+    topic_filter: solar-plant-2-weather
+    key_columns: [plant_id, source_key, event_time]
+    freshness_col: ingested_at
+    columns: [event_time, plant_id, source_key, ambient_temperature, module_temperature, irradiation]
+    numeric_columns: [ambient_temperature, module_temperature, irradiation]
+    expected_types: {bronze_id: bigint, topic: text, ingested_at: timestamp, plant_id: text, source_key: text, event_time: timestamp, ambient_temperature: "double precision", module_temperature: "double precision", irradiation: "double precision", updated_at: timestamp}
+  # Quarantine table, split per topic so each rejection maps to its source dataset
+  - name: silver.rejected_plant1_generation
+    layer: silver
+    # Arwa's ETL ALWAYS writes silver.rejected_records (0 rows when nothing is rejected), so the TABLE is required.
+    # The table may be empty: that is the healthy state.
+    allow_empty: true
+    source_table: silver.rejected_records
+    topic_filter: solar-plant-1-generation
+    columns: [source_table, bronze_id, topic, raw_record, reject_reason, rejected_at]
+    expected_types: {source_table: text, bronze_id: bigint, topic: text, raw_record: text, reject_reason: text, rejected_at: timestamp}
+  - name: silver.rejected_plant2_generation
+    layer: silver
+    # Arwa's ETL ALWAYS writes silver.rejected_records (0 rows when nothing is rejected), so the TABLE is required.
+    # The table may be empty: that is the healthy state.
+    allow_empty: true
+    source_table: silver.rejected_records
+    topic_filter: solar-plant-2-generation
+    columns: [source_table, bronze_id, topic, raw_record, reject_reason, rejected_at]
+    expected_types: {source_table: text, bronze_id: bigint, topic: text, raw_record: text, reject_reason: text, rejected_at: timestamp}
+  - name: silver.rejected_plant1_weather
+    layer: silver
+    # Arwa's ETL ALWAYS writes silver.rejected_records (0 rows when nothing is rejected), so the TABLE is required.
+    # The table may be empty: that is the healthy state.
+    allow_empty: true
+    source_table: silver.rejected_records
+    topic_filter: solar-plant-1-weather
+    columns: [source_table, bronze_id, topic, raw_record, reject_reason, rejected_at]
+    expected_types: {source_table: text, bronze_id: bigint, topic: text, raw_record: text, reject_reason: text, rejected_at: timestamp}
+  - name: silver.rejected_plant2_weather
+    layer: silver
+    # Arwa's ETL ALWAYS writes silver.rejected_records (0 rows when nothing is rejected), so the TABLE is required.
+    # The table may be empty: that is the healthy state.
+    allow_empty: true
+    source_table: silver.rejected_records
+    topic_filter: solar-plant-2-weather
+    columns: [source_table, bronze_id, topic, raw_record, reject_reason, rejected_at]
+    expected_types: {source_table: text, bronze_id: bigint, topic: text, raw_record: text, reject_reason: text, rejected_at: timestamp}
+
+  # ---------- GOLD ----------
+  - name: gold.daily_generation
+    layer: gold
+    source_table: gold.daily_generation
+    key_columns: [plant_id, event_date]
+    columns: [plant_id, event_date, total_daily_yield, sum_inverter_avg_ac_power, sum_inverter_avg_dc_power, inverter_count]
+    numeric_columns: [total_daily_yield, sum_inverter_avg_ac_power, sum_inverter_avg_dc_power, inverter_count]
+    expected_types: {plant_id: text, event_date: date, total_daily_yield: "double precision", sum_inverter_avg_ac_power: "double precision", sum_inverter_avg_dc_power: "double precision", inverter_count: bigint}
+  - name: gold.daily_weather
+    layer: gold
+    source_table: gold.daily_weather
+    key_columns: [plant_id, event_date]
+    columns: [plant_id, event_date, avg_ambient_temperature, avg_module_temperature, avg_irradiation, weather_reading_count]
+    numeric_columns: [avg_ambient_temperature, avg_module_temperature, avg_irradiation, weather_reading_count]
+    expected_types: {plant_id: text, event_date: date, avg_ambient_temperature: "double precision", avg_module_temperature: "double precision", avg_irradiation: "double precision", weather_reading_count: bigint}
+  - name: gold.daily_plant_performance
+    layer: gold
+    source_table: gold.daily_plant_performance
+    key_columns: [plant_id, event_date]
+    columns: [plant_id, event_date, total_daily_yield, avg_irradiation, avg_module_temperature, inverter_count, yield_per_irradiation]
+    numeric_columns: [total_daily_yield, avg_irradiation, avg_module_temperature, inverter_count, yield_per_irradiation]
+    expected_types: {plant_id: text, event_date: date, total_daily_yield: "double precision", avg_irradiation: "double precision", avg_module_temperature: "double precision", inverter_count: bigint, yield_per_irradiation: "double precision"}
+
+rules:
+  # ===== BRONZE =====
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation,
+               bronze.plant1_weather, bronze.plant2_weather]
+    check: row_count
+    params: {min_rows: 1, max_change_pct: 20}
+    severity: high
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation,
+               bronze.plant1_weather, bronze.plant2_weather]
+    check: duplicates
+    params: {max_duplicates: 0}
+    severity: medium
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation,
+               bronze.plant1_weather, bronze.plant2_weather]
+    check: freshness
+    enabled: false   # static Kaggle dataset: 'age' is only the time since it was loaded -> would raise a false alarm. Set true for a live pipeline.
+    params: {max_age_hours: 720}
+    severity: high
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: schema
+    params:
+      expected_columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    severity: critical
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: schema
+    params:
+      expected_columns: [DATE_TIME, PLANT_ID, SOURCE_KEY, AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    severity: critical
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: null_rate
+    columns: [DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    params: {max_null_rate: 0.05}
+    severity: high
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: null_rate
+    columns: [AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    params: {max_null_rate: 0.05}
+    severity: high
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: range
+    columns: [DC_POWER, AC_POWER]
+    params: {min: 0}
+    severity: medium
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: range
+    column: IRRADIATION
+    params: {min: 0, max: 1.5}
+    severity: medium
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: distribution_drift
+    column: DC_POWER
+    params: {metric: avg, z_threshold: 3, fallback_pct: 25}
+    severity: medium
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: distribution_drift
+    column: IRRADIATION
+    params: {metric: avg, z_threshold: 3, fallback_pct: 25}
+    severity: medium
+
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: data_type
+    columns: [DC_POWER, AC_POWER, DAILY_YIELD, TOTAL_YIELD]
+    params: {max_non_numeric_rate: 0}
+    severity: high
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: data_type
+    columns: [AMBIENT_TEMPERATURE, MODULE_TEMPERATURE, IRRADIATION]
+    params: {max_non_numeric_rate: 0}
+    severity: high
+
+  # ===== SILVER =====
+  - datasets: [silver.plant1_generation, silver.plant2_generation,
+               silver.plant1_weather, silver.plant2_weather]
+    check: row_count
+    params: {min_rows: 1, max_change_pct: 20}
+    severity: high
+  - datasets: [silver.plant1_generation, silver.plant2_generation,
+               silver.plant1_weather, silver.plant2_weather]
+    check: duplicates
+    params: {max_duplicates: 0}
+    severity: high
+  - datasets: [silver.plant1_generation, silver.plant2_generation,
+               silver.plant1_weather, silver.plant2_weather]
+    check: freshness
+    enabled: false   # static Kaggle dataset: 'age' is only the time since it was loaded -> would raise a false alarm. Set true for a live pipeline.
+    params: {max_age_hours: 720}
+    severity: high
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: schema
+    params:
+      expected_columns: [bronze_id, topic, ingested_at, plant_id, source_key, event_time,
+                         dc_power, ac_power, daily_yield, total_yield, updated_at]
+    severity: critical
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: schema
+    params:
+      expected_columns: [bronze_id, topic, ingested_at, plant_id, source_key, event_time,
+                         ambient_temperature, module_temperature, irradiation, updated_at]
+    severity: critical
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: null_rate
+    columns: [dc_power, ac_power, daily_yield, total_yield]
+    params: {max_null_rate: 0.01}
+    severity: high
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: null_rate
+    columns: [ambient_temperature, module_temperature, irradiation]
+    params: {max_null_rate: 0.01}
+    severity: high
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: range
+    columns: [dc_power, ac_power]
+    params: {min: 0}
+    severity: medium
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: range
+    column: irradiation
+    params: {min: 0, max: 1.5}
+    severity: medium
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: distribution_drift
+    column: dc_power
+    params: {metric: avg, z_threshold: 3, fallback_pct: 25}
+    severity: medium
+  # Quarantine table contract (physical columns written by Arwa's quarantine() in the Spark ETL)
+  - datasets: [silver.rejected_plant1_generation, silver.rejected_plant2_generation,
+               silver.rejected_plant1_weather, silver.rejected_plant2_weather]
+    check: schema
+    params:
+      expected_columns: [source_table, bronze_id, topic, raw_record, reject_reason, rejected_at]
+    severity: critical
+  - datasets: [silver.rejected_plant1_generation, silver.rejected_plant2_generation,
+               silver.rejected_plant1_weather, silver.rejected_plant2_weather]
+    check: row_count
+    params: {max_rows: 0}
+    severity: high
+
+  # ===== GOLD =====
+  - datasets: [gold.daily_generation, gold.daily_weather, gold.daily_plant_performance]
+    check: row_count
+    params: {min_rows: 1, max_change_pct: 10}
+    severity: high
+  - datasets: [gold.daily_generation, gold.daily_weather, gold.daily_plant_performance]
+    check: duplicates
+    params: {max_duplicates: 0}
+    severity: high
+  - dataset: gold.daily_generation
+    check: schema
+    params:
+      expected_columns: [plant_id, event_date, total_daily_yield, sum_inverter_avg_ac_power,
+                         sum_inverter_avg_dc_power, inverter_count]
+    severity: critical
+  - dataset: gold.daily_weather
+    check: schema
+    params:
+      expected_columns: [plant_id, event_date, avg_ambient_temperature, avg_module_temperature,
+                         avg_irradiation, weather_reading_count]
+    severity: critical
+  - dataset: gold.daily_plant_performance
+    check: schema
+    params:
+      expected_columns: [plant_id, event_date, total_daily_yield, avg_irradiation,
+                         avg_module_temperature, inverter_count, yield_per_irradiation]
+    severity: critical
+  - dataset: gold.daily_generation
+    check: range
+    column: inverter_count
+    # Every day must have 22 inverters, EXCEPT one documented source issue:
+    # Plant 2 (4136001) has 18 inverters on 2020-05-21..28. Only that window is allowed down to 18;
+    # any other short day - or a worse day inside the window - raises an anomaly.
+    params:
+      min: 22
+      max: 22
+      max_violations: 0
+      exceptions:
+        - where: "plant_id = '4136001' AND event_date BETWEEN '2020-05-21' AND '2020-05-28'"
+          min: 18
+          max: 18
+          note: "known source issue: Plant 2 reports exactly 18 inverters on 2020-05-21..28"
+    severity: high
+  - dataset: gold.daily_generation
+    check: required_rows
+    params:
+      expected_rows:
+        - {plant_id: "4136001", event_date: "2020-05-21"}
+        - {plant_id: "4136001", event_date: "2020-05-22"}
+        - {plant_id: "4136001", event_date: "2020-05-23"}
+        - {plant_id: "4136001", event_date: "2020-05-24"}
+        - {plant_id: "4136001", event_date: "2020-05-25"}
+        - {plant_id: "4136001", event_date: "2020-05-26"}
+        - {plant_id: "4136001", event_date: "2020-05-27"}
+        - {plant_id: "4136001", event_date: "2020-05-28"}
+    severity: high
+  - dataset: gold.daily_generation
+    check: range
+    column: total_daily_yield
+    params: {min: 0}
+    severity: high
+  - dataset: gold.daily_plant_performance
+    check: null_rate
+    column: avg_irradiation
+    params: {max_null_rate: 0.05}
+    severity: medium
+  - dataset: gold.daily_plant_performance
+    check: conditional_null
+    column: yield_per_irradiation
+    params:
+      allow_null_when: "avg_irradiation IS NULL OR avg_irradiation <= 0"
+    severity: high
+  # --- extra Gold coverage (all Gold columns are now measured) ---
+  - dataset: gold.daily_generation
+    check: null_rate
+    columns: [plant_id, event_date, total_daily_yield, sum_inverter_avg_ac_power, sum_inverter_avg_dc_power, inverter_count]
+    params: {max_null_rate: 0}
+    severity: high
+  - dataset: gold.daily_generation
+    check: range
+    columns: [sum_inverter_avg_ac_power, sum_inverter_avg_dc_power]
+    params: {min: 0}
+    severity: medium
+  - dataset: gold.daily_weather
+    check: null_rate
+    columns: [plant_id, event_date, avg_ambient_temperature, avg_module_temperature, avg_irradiation, weather_reading_count]
+    params: {max_null_rate: 0}
+    severity: high
+  - dataset: gold.daily_weather
+    check: range
+    column: weather_reading_count
+    params: {min: 1}
+    severity: medium
+  - dataset: gold.daily_plant_performance
+    check: null_rate
+    columns: [plant_id, event_date, total_daily_yield, inverter_count, avg_module_temperature]
+    params: {max_null_rate: 0.05}
+    severity: medium
+
+  # ===== EXTRA COVERAGE (added after review) =====
+  # key columns must never be NULL
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation,
+               bronze.plant1_weather, bronze.plant2_weather]
+    check: null_rate
+    columns: [DATE_TIME, PLANT_ID, SOURCE_KEY]
+    params: {max_null_rate: 0}
+    severity: high
+  - datasets: [silver.plant1_generation, silver.plant2_generation,
+               silver.plant1_weather, silver.plant2_weather]
+    check: null_rate
+    columns: [event_time, plant_id, source_key]
+    params: {max_null_rate: 0}
+    severity: high
+  # yields can never be negative
+  - datasets: [bronze.plant1_generation, bronze.plant2_generation]
+    check: range
+    columns: [DAILY_YIELD, TOTAL_YIELD]
+    params: {min: 0}
+    severity: medium
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: range
+    columns: [daily_yield, total_yield]
+    params: {min: 0}
+    severity: medium
+  # physical sanity bounds for temperatures (real data: ambient 20-39, module 18-67)
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: range
+    column: AMBIENT_TEMPERATURE
+    params: {min: -20, max: 60}
+    severity: medium
+  - datasets: [bronze.plant1_weather, bronze.plant2_weather]
+    check: range
+    column: MODULE_TEMPERATURE
+    params: {min: -20, max: 100}
+    severity: medium
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: range
+    column: ambient_temperature
+    params: {min: -20, max: 60}
+    severity: medium
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: range
+    column: module_temperature
+    params: {min: -20, max: 100}
+    severity: medium
+  # more drift coverage in Silver
+  - datasets: [silver.plant1_generation, silver.plant2_generation]
+    check: distribution_drift
+    column: ac_power
+    params: {metric: avg, z_threshold: 3, fallback_pct: 25}
+    severity: medium
+  - datasets: [silver.plant1_weather, silver.plant2_weather]
+    check: distribution_drift
+    column: irradiation
+    params: {metric: avg, z_threshold: 3, fallback_pct: 25}
+    severity: medium
+
+  # ===== GOLD RANGE VALIDATION (review round) =====
+  - dataset: gold.daily_weather
+    check: range
+    column: avg_irradiation
+    params: {min: 0, max: 1.5}
+    severity: medium
+  - dataset: gold.daily_weather
+    check: range
+    column: avg_ambient_temperature
+    params: {min: -20, max: 60}
+    severity: medium
+  - dataset: gold.daily_weather
+    check: range
+    column: avg_module_temperature
+    params: {min: -20, max: 100}
+    severity: medium
+  - dataset: gold.daily_plant_performance
+    check: range
+    column: total_daily_yield
+    params: {min: 0}
+    severity: high
+  - dataset: gold.daily_plant_performance
+    check: range
+    column: avg_irradiation
+    params: {min: 0, max: 1.5}
+    severity: medium
+  - dataset: gold.daily_plant_performance
+    check: range
+    column: avg_module_temperature
+    params: {min: -20, max: 100}
+    severity: medium
+  - dataset: gold.daily_plant_performance
+    check: range
+    column: yield_per_irradiation
+    params: {min: 0}
+    severity: medium
