@@ -1,0 +1,3841 @@
+{
+  "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+  "database": "bronze_db_incident_it_20261201",
+  "etl_execution_and_publish": {
+    "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+    "database": "bronze_db_incident_it_20261201",
+    "report_path": "/opt/airflow/ETL/reports/airflow_etl_e4680ddf0890.json",
+    "required_checks": {
+      "inverter_count_check_passed": true,
+      "bronze_reconciliation_passed": true,
+      "no_duplicate_silver_keys_passed": true,
+      "known_expected_inverter_exceptions_complete": true
+    },
+    "published_tables": {
+      "gold.daily_weather": 68,
+      "silver.weather_clean": 6441,
+      "gold.daily_generation": 68,
+      "silver.generation_clean": 136476,
+      "silver.rejected_records": 8,
+      "gold.daily_plant_performance": 68
+    },
+    "bronze_rows_after": 142925,
+    "bronze_rows_before": 142925
+  },
+  "etl_execution_evidence": {
+    "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+    "database": "bronze_db_incident_it_20261201",
+    "published": true,
+    "source_datasets": 4,
+    "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+    "execution_status": "succeeded",
+    "published_datasets": 11,
+    "source_rows_reconciled": 142925,
+    "dataset_evidence_records": 15
+  },
+  "lineage_load": {
+    "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+    "inserted_edges": 0,
+    "configured_edges": 14,
+    "already_present_edges": 14,
+    "total_edges_after_load": 14,
+    "existing_edges_not_in_config": 0
+  },
+  "etl_publish_report": {
+    "generated_at_utc": "2026-12-02T23:54:46.095748+00:00",
+    "execution_date_cutoff": null,
+    "reconciliation_includes_cutoff_exclusions": false,
+    "by_topic": [
+      {
+        "topic": "solar-plant-1-generation",
+        "bronze_rows": 68780,
+        "silver_rows": 68778,
+        "rejected_rows": 2,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-1-weather",
+        "bronze_rows": 3184,
+        "silver_rows": 3182,
+        "rejected_rows": 2,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-2-generation",
+        "bronze_rows": 67700,
+        "silver_rows": 67698,
+        "rejected_rows": 2,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-2-weather",
+        "bronze_rows": 3261,
+        "silver_rows": 3259,
+        "rejected_rows": 2,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      }
+    ],
+    "checks": {
+      "bronze_reconciliation_passed": true,
+      "no_duplicate_silver_keys_passed": true,
+      "all_plant_days_have_22_inverters": false,
+      "inverter_count_findings_total": 8,
+      "inverter_count_findings_first_50": [
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-21",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-22",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-23",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-24",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-25",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-26",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-27",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-28",
+          "inverter_count": 18
+        }
+      ],
+      "known_expected_inverter_exceptions_total": 8,
+      "known_expected_inverter_exceptions": [
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-21",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-22",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-23",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-24",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-25",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-26",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-27",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-28",
+          "inverter_count": 18
+        }
+      ],
+      "known_expected_inverter_exceptions_complete": true,
+      "known_expected_inverter_exceptions_missing_or_mismatched": [],
+      "unexpected_inverter_count_findings_total": 0,
+      "unexpected_inverter_count_findings": [],
+      "inverter_count_check_passed": true,
+      "plant_days_without_weather": 0
+    },
+    "full_dataset_note": "This job validates the rows currently loaded into Bronze, but cannot independently confirm that upstream ingestion loaded the complete source dataset. Verify upstream load first."
+  },
+  "data_quality_runtime_lineage": {
+    "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+    "evidence_type": "data_quality_run_presence",
+    "execution_evidence_type": "etl_publish_attestation",
+    "summary": {
+      "total_edges": 14,
+      "observed": 14,
+      "partial": 0,
+      "not_observed": 0,
+      "etl_verified": 14,
+      "etl_partial": 0,
+      "etl_failed": 0,
+      "etl_not_observed": 0,
+      "end_to_end_verified": 14
+    },
+    "edges": [
+      {
+        "edge_id": 1,
+        "source_dataset_id": 1,
+        "source_dataset": "bronze.plant1_generation",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:32.295975+00:00",
+        "target_dataset_id": 5,
+        "target_dataset": "silver.plant1_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:37.366761+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 68780,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.generation_clean",
+        "target_etl_row_count": 68778,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 5,
+        "source_dataset_id": 1,
+        "source_dataset": "bronze.plant1_generation",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:32.295975+00:00",
+        "target_dataset_id": 9,
+        "target_dataset": "silver.rejected_plant1_generation",
+        "target_status": "anomaly",
+        "target_anomaly_count": 1,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.901931+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 68780,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.rejected_records",
+        "target_etl_row_count": 2,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 3,
+        "source_dataset_id": 3,
+        "source_dataset": "bronze.plant1_weather",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:34.926594+00:00",
+        "target_dataset_id": 7,
+        "target_dataset": "silver.plant1_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.450580+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 3184,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.weather_clean",
+        "target_etl_row_count": 3182,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 7,
+        "source_dataset_id": 3,
+        "source_dataset": "bronze.plant1_weather",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:34.926594+00:00",
+        "target_dataset_id": 11,
+        "target_dataset": "silver.rejected_plant1_weather",
+        "target_status": "anomaly",
+        "target_anomaly_count": 1,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.986537+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 3184,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.rejected_records",
+        "target_etl_row_count": 2,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 2,
+        "source_dataset_id": 2,
+        "source_dataset": "bronze.plant2_generation",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:34.375423+00:00",
+        "target_dataset_id": 6,
+        "target_dataset": "silver.plant2_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.084042+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 67700,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.generation_clean",
+        "target_etl_row_count": 67698,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 6,
+        "source_dataset_id": 2,
+        "source_dataset": "bronze.plant2_generation",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:34.375423+00:00",
+        "target_dataset_id": 10,
+        "target_dataset": "silver.rejected_plant2_generation",
+        "target_status": "anomaly",
+        "target_anomaly_count": 1,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.944914+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 67700,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.rejected_records",
+        "target_etl_row_count": 2,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 4,
+        "source_dataset_id": 4,
+        "source_dataset": "bronze.plant2_weather",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:35.648306+00:00",
+        "target_dataset_id": 8,
+        "target_dataset": "silver.plant2_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:39.861133+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 3261,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.weather_clean",
+        "target_etl_row_count": 3259,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 8,
+        "source_dataset_id": 4,
+        "source_dataset": "bronze.plant2_weather",
+        "source_status": "anomaly",
+        "source_anomaly_count": 1,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:35.648306+00:00",
+        "target_dataset_id": 12,
+        "target_dataset": "silver.rejected_plant2_weather",
+        "target_status": "anomaly",
+        "target_anomaly_count": 1,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.028292+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "source",
+        "source_etl_evidence_status": "read",
+        "source_etl_physical_table": "bronze.bronze_records",
+        "source_etl_row_count": 3261,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "silver.rejected_records",
+        "target_etl_row_count": 2,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 13,
+        "source_dataset_id": 21,
+        "source_dataset": "gold.daily_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:40.153152+00:00",
+        "target_dataset_id": 23,
+        "target_dataset": "gold.daily_plant_performance",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.428426+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "gold.daily_generation",
+        "source_etl_row_count": 68,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_plant_performance",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 14,
+        "source_dataset_id": 22,
+        "source_dataset": "gold.daily_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:40.278483+00:00",
+        "target_dataset_id": 23,
+        "target_dataset": "gold.daily_plant_performance",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.428426+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "gold.daily_weather",
+        "source_etl_row_count": 68,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_plant_performance",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 9,
+        "source_dataset_id": 5,
+        "source_dataset": "silver.plant1_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:37.366761+00:00",
+        "target_dataset_id": 21,
+        "target_dataset": "gold.daily_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.153152+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "silver.generation_clean",
+        "source_etl_row_count": 68778,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_generation",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 11,
+        "source_dataset_id": 7,
+        "source_dataset": "silver.plant1_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:39.450580+00:00",
+        "target_dataset_id": 22,
+        "target_dataset": "gold.daily_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.278483+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "silver.weather_clean",
+        "source_etl_row_count": 3182,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_weather",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 10,
+        "source_dataset_id": 6,
+        "source_dataset": "silver.plant2_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:39.084042+00:00",
+        "target_dataset_id": 21,
+        "target_dataset": "gold.daily_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.153152+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "silver.generation_clean",
+        "source_etl_row_count": 67698,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_generation",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      },
+      {
+        "edge_id": 12,
+        "source_dataset_id": 8,
+        "source_dataset": "silver.plant2_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 23:56:39.861133+00:00",
+        "target_dataset_id": 22,
+        "target_dataset": "gold.daily_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 23:56:40.278483+00:00",
+        "evidence_status": "observed",
+        "partial_side": null,
+        "etl_execution_id": "cab7cc27-90e4-52bb-b90f-25d4cd0e43f2",
+        "etl_execution_status": "succeeded",
+        "etl_published": true,
+        "source_etl_role": "output",
+        "source_etl_evidence_status": "published",
+        "source_etl_physical_table": "silver.weather_clean",
+        "source_etl_row_count": 3259,
+        "target_etl_role": "output",
+        "target_etl_evidence_status": "published",
+        "target_etl_physical_table": "gold.daily_weather",
+        "target_etl_row_count": 68,
+        "etl_evidence_status": "verified"
+      }
+    ],
+    "interpretation": "Data Quality evidence describes run-record presence at both edge endpoints. ETL evidence separately attests a successful publish execution and verified source/output records. An ETL edge is verified only when both endpoint records belong to the same successful published execution."
+  },
+  "incident_ingestion": {
+    "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+    "status": "completed",
+    "data_quality_dataset_runs": 15,
+    "processed_anomalies": 8,
+    "incidents_created": 8,
+    "existing_incidents_reused": 0,
+    "historical_events_replayed": 0,
+    "anomalies_skipped_missing_dataset": 0,
+    "incident_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "notifications_enqueued": 8,
+    "notification_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "database_transaction": "committed"
+  },
+  "incident_processing": [
+    {
+      "incident_id": 1,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 1,
+            "dataset_id": 1,
+            "dataset_name": "bronze.plant1_generation"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 0,
+            "anomaly_candidates": 0,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [],
+          "processing_errors": [],
+          "upstream_observations": [],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 1,
+          "assessment_fingerprint": "a301234662001ad4b7b3f9c6b40b502e919b1f64d146e003a68b9621ed41edbd",
+          "created": true,
+          "candidate_count": 0,
+          "evidence_links": 0,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 1,
+        "assessment_id": 1,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 1,
+        "root_dataset_name": "bronze.plant1_generation",
+        "impacted_dataset_count": 4,
+        "impacted_datasets": [
+          {
+            "dataset_id": 5,
+            "dataset_name": "silver.plant1_generation",
+            "layer": "silver",
+            "source_table": "silver.generation_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 9,
+            "dataset_name": "silver.rejected_plant1_generation",
+            "layer": "silver",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.rejected_plant1_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "layer": "gold",
+            "source_table": "gold.daily_generation",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation",
+              "gold.daily_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 2; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "layer": "gold",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation",
+              "gold.daily_generation",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 3; physical publication has not been verified."
+          }
+        ],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 1,
+        "checked_dataset_count": 4,
+        "changed_dataset_count": 4,
+        "counts": {
+          "present": 4,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 4,
+        "physical_objects": [
+          {
+            "source_table": "gold.daily_generation",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_generation"
+            ]
+          },
+          {
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_plant_performance"
+            ]
+          },
+          {
+            "source_table": "silver.generation_clean",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.plant1_generation"
+            ]
+          },
+          {
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.rejected_plant1_generation"
+            ]
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": 5,
+            "dataset_name": "silver.plant1_generation",
+            "source_table": "silver.generation_clean",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 9,
+            "dataset_name": "silver.rejected_plant1_generation",
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "source_table": "gold.daily_generation",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table"
+          }
+        ]
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:47.455744+00:00",
+        "incident": {
+          "incident_id": 1,
+          "fingerprint": "21756ca9c616b010ff0dd79298b1bd3f72179ede1548312d57a41a395d0e4c80",
+          "fingerprint_version": 1,
+          "title": "bronze.plant1_generation: duplicates",
+          "description": "Duplicate keys found",
+          "severity": "medium",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:31.503379+00:00",
+          "last_seen_at": "2026-12-02 23:56:31.503379+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "bronze.plant1_generation",
+              "rule_id": 2,
+              "check_type": "duplicates",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.247636+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 1,
+          "dataset_name": "bronze.plant1_generation",
+          "source_table": "bronze.bronze_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 1,
+            "event_key": "07559c092b2e83c48ab43fe69eb3e0b8563e3d6caca861d7e33a61a4ca08874f",
+            "source_anomaly_id": 37,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 1,
+            "dataset_name": "bronze.plant1_generation",
+            "rule_id": 2,
+            "check_type": "duplicates",
+            "column_name": null,
+            "expected": "0",
+            "actual": "2",
+            "severity": "medium",
+            "message": "Duplicate keys found",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:31.503379+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 1,
+            "root_dataset": {
+              "dataset_id": 1,
+              "dataset_name": "bronze.plant1_generation",
+              "source_table": "bronze.bronze_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "a301234662001ad4b7b3f9c6b40b502e919b1f64d146e003a68b9621ed41edbd",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 0,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 0
+              },
+              "incident": {
+                "dataset_id": 1,
+                "incident_id": 1,
+                "dataset_name": "bronze.plant1_generation"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "07559c092b2e83c48ab43fe69eb3e0b8563e3d6caca861d7e33a61a4ca08874f"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [],
+              "upstream_observations": [],
+              "evidence_event_keys_by_dataset": {
+                "1": [
+                  "07559c092b2e83c48ab43fe69eb3e0b8563e3d6caca861d7e33a61a4ca08874f"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:47.354835+00:00"
+          },
+          "candidates": []
+        },
+        "impact": [
+          {
+            "dataset_id": 5,
+            "dataset_name": "silver.plant1_generation",
+            "source_table": "silver.generation_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.397942+00:00"
+          },
+          {
+            "dataset_id": 9,
+            "dataset_name": "silver.rejected_plant1_generation",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.rejected_plant1_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.399976+00:00"
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "source_table": "gold.daily_generation",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation",
+              "gold.daily_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 2; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.400888+00:00"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant1_generation",
+              "silver.plant1_generation",
+              "gold.daily_generation",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_generation' at depth 3; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.401803+00:00"
+          }
+        ],
+        "status_history": [
+          {
+            "status_history_id": 1,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.235172+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 0,
+          "impacted_dataset_count": 4,
+          "physical_status_counts": {
+            "present": 4,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 2,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 2,
+            "dataset_id": 2,
+            "dataset_name": "bronze.plant2_generation"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 0,
+            "anomaly_candidates": 0,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [],
+          "processing_errors": [],
+          "upstream_observations": [],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 2,
+          "assessment_fingerprint": "97be285d93b86d68c8d34a36165a43f2885435d844eadce936321caa1d2b2633",
+          "created": true,
+          "candidate_count": 0,
+          "evidence_links": 0,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 2,
+        "assessment_id": 2,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 2,
+        "root_dataset_name": "bronze.plant2_generation",
+        "impacted_dataset_count": 4,
+        "impacted_datasets": [
+          {
+            "dataset_id": 6,
+            "dataset_name": "silver.plant2_generation",
+            "layer": "silver",
+            "source_table": "silver.generation_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 10,
+            "dataset_name": "silver.rejected_plant2_generation",
+            "layer": "silver",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.rejected_plant2_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "layer": "gold",
+            "source_table": "gold.daily_generation",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation",
+              "gold.daily_generation"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 2; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "layer": "gold",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation",
+              "gold.daily_generation",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 3; physical publication has not been verified."
+          }
+        ],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 2,
+        "checked_dataset_count": 4,
+        "changed_dataset_count": 4,
+        "counts": {
+          "present": 4,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 4,
+        "physical_objects": [
+          {
+            "source_table": "gold.daily_generation",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_generation"
+            ]
+          },
+          {
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_plant_performance"
+            ]
+          },
+          {
+            "source_table": "silver.generation_clean",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.plant2_generation"
+            ]
+          },
+          {
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.rejected_plant2_generation"
+            ]
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": 6,
+            "dataset_name": "silver.plant2_generation",
+            "source_table": "silver.generation_clean",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 10,
+            "dataset_name": "silver.rejected_plant2_generation",
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "source_table": "gold.daily_generation",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table"
+          }
+        ]
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:47.617515+00:00",
+        "incident": {
+          "incident_id": 2,
+          "fingerprint": "4bccb73ee309d6f9be1eaeedfff008bd6535a937229037ec1b8db481ac9f06bb",
+          "fingerprint_version": 1,
+          "title": "bronze.plant2_generation: duplicates",
+          "description": "Duplicate keys found",
+          "severity": "medium",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:33.642411+00:00",
+          "last_seen_at": "2026-12-02 23:56:33.642411+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "bronze.plant2_generation",
+              "rule_id": 22,
+              "check_type": "duplicates",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.254815+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 2,
+          "dataset_name": "bronze.plant2_generation",
+          "source_table": "bronze.bronze_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 2,
+            "event_key": "27c7ff617704db14a0035003d440b7908fd2179af082b4fafbce6ede5ae023c2",
+            "source_anomaly_id": 38,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 2,
+            "dataset_name": "bronze.plant2_generation",
+            "rule_id": 22,
+            "check_type": "duplicates",
+            "column_name": null,
+            "expected": "0",
+            "actual": "2",
+            "severity": "medium",
+            "message": "Duplicate keys found",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:33.642411+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 2,
+            "root_dataset": {
+              "dataset_id": 2,
+              "dataset_name": "bronze.plant2_generation",
+              "source_table": "bronze.bronze_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "97be285d93b86d68c8d34a36165a43f2885435d844eadce936321caa1d2b2633",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 0,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 0
+              },
+              "incident": {
+                "dataset_id": 2,
+                "incident_id": 2,
+                "dataset_name": "bronze.plant2_generation"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "27c7ff617704db14a0035003d440b7908fd2179af082b4fafbce6ede5ae023c2"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [],
+              "upstream_observations": [],
+              "evidence_event_keys_by_dataset": {
+                "2": [
+                  "27c7ff617704db14a0035003d440b7908fd2179af082b4fafbce6ede5ae023c2"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:47.516098+00:00"
+          },
+          "candidates": []
+        },
+        "impact": [
+          {
+            "dataset_id": 6,
+            "dataset_name": "silver.plant2_generation",
+            "source_table": "silver.generation_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.561923+00:00"
+          },
+          {
+            "dataset_id": 10,
+            "dataset_name": "silver.rejected_plant2_generation",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.rejected_plant2_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.563719+00:00"
+          },
+          {
+            "dataset_id": 21,
+            "dataset_name": "gold.daily_generation",
+            "source_table": "gold.daily_generation",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation",
+              "gold.daily_generation"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 2; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.564697+00:00"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant2_generation",
+              "silver.plant2_generation",
+              "gold.daily_generation",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_generation' at depth 3; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.565648+00:00"
+          }
+        ],
+        "status_history": [
+          {
+            "status_history_id": 2,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.250614+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 0,
+          "impacted_dataset_count": 4,
+          "physical_status_counts": {
+            "present": 4,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 3,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 3,
+            "dataset_id": 3,
+            "dataset_name": "bronze.plant1_weather"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 0,
+            "anomaly_candidates": 0,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [],
+          "processing_errors": [],
+          "upstream_observations": [],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 3,
+          "assessment_fingerprint": "5a88de377d9589f4ea931fe6a562336b6715a87f5dbdea3be89325aa19ad0bf1",
+          "created": true,
+          "candidate_count": 0,
+          "evidence_links": 0,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 3,
+        "assessment_id": 3,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 3,
+        "root_dataset_name": "bronze.plant1_weather",
+        "impacted_dataset_count": 4,
+        "impacted_datasets": [
+          {
+            "dataset_id": 7,
+            "dataset_name": "silver.plant1_weather",
+            "layer": "silver",
+            "source_table": "silver.weather_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 11,
+            "dataset_name": "silver.rejected_plant1_weather",
+            "layer": "silver",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.rejected_plant1_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "layer": "gold",
+            "source_table": "gold.daily_weather",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather",
+              "gold.daily_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 2; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "layer": "gold",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 3; physical publication has not been verified."
+          }
+        ],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 3,
+        "checked_dataset_count": 4,
+        "changed_dataset_count": 4,
+        "counts": {
+          "present": 4,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 4,
+        "physical_objects": [
+          {
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_plant_performance"
+            ]
+          },
+          {
+            "source_table": "gold.daily_weather",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_weather"
+            ]
+          },
+          {
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.rejected_plant1_weather"
+            ]
+          },
+          {
+            "source_table": "silver.weather_clean",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.plant1_weather"
+            ]
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": 7,
+            "dataset_name": "silver.plant1_weather",
+            "source_table": "silver.weather_clean",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 11,
+            "dataset_name": "silver.rejected_plant1_weather",
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "source_table": "gold.daily_weather",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table"
+          }
+        ]
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:47.835427+00:00",
+        "incident": {
+          "incident_id": 3,
+          "fingerprint": "23f4c92daa5109e01812f8aaa11b9db26f0e9183ca7b737d385e0dd4582903ca",
+          "fingerprint_version": 1,
+          "title": "bronze.plant1_weather: duplicates",
+          "description": "Duplicate keys found",
+          "severity": "medium",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:34.763077+00:00",
+          "last_seen_at": "2026-12-02 23:56:34.763077+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "bronze.plant1_weather",
+              "rule_id": 42,
+              "check_type": "duplicates",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.263847+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 3,
+          "dataset_name": "bronze.plant1_weather",
+          "source_table": "bronze.bronze_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 3,
+            "event_key": "14661fbc3059141f2a47dae2448e2c9187096978ad003dffa6fdbd357d71b4e8",
+            "source_anomaly_id": 39,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 3,
+            "dataset_name": "bronze.plant1_weather",
+            "rule_id": 42,
+            "check_type": "duplicates",
+            "column_name": null,
+            "expected": "0",
+            "actual": "2",
+            "severity": "medium",
+            "message": "Duplicate keys found",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:34.763077+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 3,
+            "root_dataset": {
+              "dataset_id": 3,
+              "dataset_name": "bronze.plant1_weather",
+              "source_table": "bronze.bronze_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "5a88de377d9589f4ea931fe6a562336b6715a87f5dbdea3be89325aa19ad0bf1",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 0,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 0
+              },
+              "incident": {
+                "dataset_id": 3,
+                "incident_id": 3,
+                "dataset_name": "bronze.plant1_weather"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "14661fbc3059141f2a47dae2448e2c9187096978ad003dffa6fdbd357d71b4e8"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [],
+              "upstream_observations": [],
+              "evidence_event_keys_by_dataset": {
+                "3": [
+                  "14661fbc3059141f2a47dae2448e2c9187096978ad003dffa6fdbd357d71b4e8"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:47.696962+00:00"
+          },
+          "candidates": []
+        },
+        "impact": [
+          {
+            "dataset_id": 7,
+            "dataset_name": "silver.plant1_weather",
+            "source_table": "silver.weather_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.748776+00:00"
+          },
+          {
+            "dataset_id": 11,
+            "dataset_name": "silver.rejected_plant1_weather",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.rejected_plant1_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.750202+00:00"
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "source_table": "gold.daily_weather",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather",
+              "gold.daily_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 2; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.751028+00:00"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant1_weather",
+              "silver.plant1_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant1_weather' at depth 3; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.751951+00:00"
+          }
+        ],
+        "status_history": [
+          {
+            "status_history_id": 3,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.257935+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 0,
+          "impacted_dataset_count": 4,
+          "physical_status_counts": {
+            "present": 4,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 4,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 4,
+            "dataset_id": 4,
+            "dataset_name": "bronze.plant2_weather"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 0,
+            "anomaly_candidates": 0,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [],
+          "processing_errors": [],
+          "upstream_observations": [],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 4,
+          "assessment_fingerprint": "42f2cee0765b9aa071176d627e6984090f1236d93a19afa46e4c178c8df2b02a",
+          "created": true,
+          "candidate_count": 0,
+          "evidence_links": 0,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 4,
+        "assessment_id": 4,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 4,
+        "root_dataset_name": "bronze.plant2_weather",
+        "impacted_dataset_count": 4,
+        "impacted_datasets": [
+          {
+            "dataset_id": 8,
+            "dataset_name": "silver.plant2_weather",
+            "layer": "silver",
+            "source_table": "silver.weather_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 12,
+            "dataset_name": "silver.rejected_plant2_weather",
+            "layer": "silver",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.rejected_plant2_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 1; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "layer": "gold",
+            "source_table": "gold.daily_weather",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather",
+              "gold.daily_weather"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 2; physical publication has not been verified."
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "layer": "gold",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "unknown",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 3; physical publication has not been verified."
+          }
+        ],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 4,
+        "checked_dataset_count": 4,
+        "changed_dataset_count": 4,
+        "counts": {
+          "present": 4,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 4,
+        "physical_objects": [
+          {
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_plant_performance"
+            ]
+          },
+          {
+            "source_table": "gold.daily_weather",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "gold.daily_weather"
+            ]
+          },
+          {
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.rejected_plant2_weather"
+            ]
+          },
+          {
+            "source_table": "silver.weather_clean",
+            "physical_status": "present",
+            "object_type": "table",
+            "logical_datasets": [
+              "silver.plant2_weather"
+            ]
+          }
+        ],
+        "datasets": [
+          {
+            "dataset_id": 8,
+            "dataset_name": "silver.plant2_weather",
+            "source_table": "silver.weather_clean",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 12,
+            "dataset_name": "silver.rejected_plant2_weather",
+            "source_table": "silver.rejected_records",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "source_table": "gold.daily_weather",
+            "physical_status": "present",
+            "object_type": "table"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "physical_status": "present",
+            "object_type": "table"
+          }
+        ]
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:48.010476+00:00",
+        "incident": {
+          "incident_id": 4,
+          "fingerprint": "9d59b578b101559e18f0c8aab9e9b2375644c0ae7aa2884bc671e1154e55942f",
+          "fingerprint_version": 1,
+          "title": "bronze.plant2_weather: duplicates",
+          "description": "Duplicate keys found",
+          "severity": "medium",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:35.401968+00:00",
+          "last_seen_at": "2026-12-02 23:56:35.401968+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "bronze.plant2_weather",
+              "rule_id": 59,
+              "check_type": "duplicates",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.271691+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 4,
+          "dataset_name": "bronze.plant2_weather",
+          "source_table": "bronze.bronze_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 4,
+            "event_key": "25a3299b54aa19113a8c100e3bb7076f7cb38a749ee9300068a61b328c2fce4a",
+            "source_anomaly_id": 40,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 4,
+            "dataset_name": "bronze.plant2_weather",
+            "rule_id": 59,
+            "check_type": "duplicates",
+            "column_name": null,
+            "expected": "0",
+            "actual": "2",
+            "severity": "medium",
+            "message": "Duplicate keys found",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:35.401968+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 4,
+            "root_dataset": {
+              "dataset_id": 4,
+              "dataset_name": "bronze.plant2_weather",
+              "source_table": "bronze.bronze_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "42f2cee0765b9aa071176d627e6984090f1236d93a19afa46e4c178c8df2b02a",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 0,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 0
+              },
+              "incident": {
+                "dataset_id": 4,
+                "incident_id": 4,
+                "dataset_name": "bronze.plant2_weather"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "25a3299b54aa19113a8c100e3bb7076f7cb38a749ee9300068a61b328c2fce4a"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [],
+              "upstream_observations": [],
+              "evidence_event_keys_by_dataset": {
+                "4": [
+                  "25a3299b54aa19113a8c100e3bb7076f7cb38a749ee9300068a61b328c2fce4a"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:47.905830+00:00"
+          },
+          "candidates": []
+        },
+        "impact": [
+          {
+            "dataset_id": 8,
+            "dataset_name": "silver.plant2_weather",
+            "source_table": "silver.weather_clean",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.948145+00:00"
+          },
+          {
+            "dataset_id": 12,
+            "dataset_name": "silver.rejected_plant2_weather",
+            "source_table": "silver.rejected_records",
+            "impact_depth": 1,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.rejected_plant2_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 1; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.949644+00:00"
+          },
+          {
+            "dataset_id": 22,
+            "dataset_name": "gold.daily_weather",
+            "source_table": "gold.daily_weather",
+            "impact_depth": 2,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather",
+              "gold.daily_weather"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 2; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.950472+00:00"
+          },
+          {
+            "dataset_id": 23,
+            "dataset_name": "gold.daily_plant_performance",
+            "source_table": "gold.daily_plant_performance",
+            "impact_depth": 3,
+            "lineage_path": [
+              "bronze.plant2_weather",
+              "silver.plant2_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "physical_status": "present",
+            "impact_reason": "Logically downstream of incident dataset 'bronze.plant2_weather' at depth 3; physical publication has not been verified.",
+            "calculated_at": "2026-12-02 23:56:47.951330+00:00"
+          }
+        ],
+        "status_history": [
+          {
+            "status_history_id": 4,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.267085+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 0,
+          "impacted_dataset_count": 4,
+          "physical_status_counts": {
+            "present": 4,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 5,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 5,
+            "dataset_id": 9,
+            "dataset_name": "silver.rejected_plant1_generation"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 1,
+            "anomaly_candidates": 1,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [
+            {
+              "dataset_id": 1,
+              "dataset_name": "bronze.plant1_generation",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant1_generation",
+                "bronze.plant1_generation"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate",
+              "evidence_score": 85,
+              "scoring_version": "1.0.0",
+              "score_components": {
+                "run_status_alignment": {
+                  "points": 35,
+                  "maximum_points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists."
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "maximum_points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run."
+                },
+                "signal_diversity": {
+                  "points": 5,
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ],
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence."
+                },
+                "lineage_proximity": {
+                  "points": 20,
+                  "maximum_points": 20,
+                  "depth": 1,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five."
+                }
+              },
+              "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+              "excluded_scoring_signals": [
+                "severity",
+                "run_anomaly_count",
+                "run_error_count"
+              ],
+              "evidence_rank": 1
+            }
+          ],
+          "processing_errors": [],
+          "upstream_observations": [
+            {
+              "dataset_id": 1,
+              "dataset_name": "bronze.plant1_generation",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant1_generation",
+                "bronze.plant1_generation"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate"
+            }
+          ],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 5,
+          "assessment_fingerprint": "b6d5abcf956eb2de65bec069874c576526692ef0c482b2bc8bd5ccc6962e0e2f",
+          "created": true,
+          "candidate_count": 1,
+          "evidence_links": 1,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 5,
+        "assessment_id": 5,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 9,
+        "root_dataset_name": "silver.rejected_plant1_generation",
+        "impacted_dataset_count": 0,
+        "impacted_datasets": [],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 5,
+        "checked_dataset_count": 0,
+        "changed_dataset_count": 0,
+        "counts": {
+          "present": 0,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 0,
+        "physical_objects": [],
+        "datasets": []
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:48.167299+00:00",
+        "incident": {
+          "incident_id": 5,
+          "fingerprint": "6a4fb548c7a71beb5536be8b6929f3102deaab1247ccb0b21d914217eb6514e1",
+          "fingerprint_version": 1,
+          "title": "silver.rejected_plant1_generation: row_count",
+          "description": "Row count 2 exceeds 0",
+          "severity": "high",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:39.897416+00:00",
+          "last_seen_at": "2026-12-02 23:56:39.897416+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "silver.rejected_plant1_generation",
+              "rule_id": 137,
+              "check_type": "row_count",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.279834+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 9,
+          "dataset_name": "silver.rejected_plant1_generation",
+          "source_table": "silver.rejected_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 5,
+            "event_key": "3545f61ff384c052cc6ab0c6908d7507cc6c55802db20153d35e304e3214a3a2",
+            "source_anomaly_id": 41,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 9,
+            "dataset_name": "silver.rejected_plant1_generation",
+            "rule_id": 137,
+            "check_type": "row_count",
+            "column_name": null,
+            "expected": "<= 0",
+            "actual": "2",
+            "severity": "high",
+            "message": "Row count 2 exceeds 0",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:39.897416+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 5,
+            "root_dataset": {
+              "dataset_id": 9,
+              "dataset_name": "silver.rejected_plant1_generation",
+              "source_table": "silver.rejected_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "b6d5abcf956eb2de65bec069874c576526692ef0c482b2bc8bd5ccc6962e0e2f",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 1,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 1
+              },
+              "incident": {
+                "dataset_id": 9,
+                "incident_id": 5,
+                "dataset_name": "silver.rejected_plant1_generation"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "3545f61ff384c052cc6ab0c6908d7507cc6c55802db20153d35e304e3214a3a2"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [
+                {
+                  "path": [
+                    "silver.rejected_plant1_generation",
+                    "bronze.plant1_generation"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 1,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant1_generation",
+                  "max_severity": "medium",
+                  "evidence_rank": 1,
+                  "evidence_score": 85,
+                  "run_error_count": 0,
+                  "scoring_version": "1.0.0",
+                  "score_components": {
+                    "signal_diversity": {
+                      "points": 5,
+                      "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                      "maximum_points": 20,
+                      "distinct_check_types": [
+                        "duplicates"
+                      ]
+                    },
+                    "lineage_proximity": {
+                      "depth": 1,
+                      "points": 20,
+                      "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                      "maximum_points": 20
+                    },
+                    "run_status_alignment": {
+                      "points": 35,
+                      "reason": "Data Quality reports an anomaly and current evidence exists.",
+                      "maximum_points": 35
+                    },
+                    "current_same_run_evidence": {
+                      "points": 25,
+                      "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                      "maximum_points": 25
+                    }
+                  },
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+                  "evidence_classification": "anomaly_candidate",
+                  "excluded_scoring_signals": [
+                    "severity",
+                    "run_anomaly_count",
+                    "run_error_count"
+                  ]
+                }
+              ],
+              "upstream_observations": [
+                {
+                  "path": [
+                    "silver.rejected_plant1_generation",
+                    "bronze.plant1_generation"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 1,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant1_generation",
+                  "max_severity": "medium",
+                  "run_error_count": 0,
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "evidence_classification": "anomaly_candidate"
+                }
+              ],
+              "evidence_event_keys_by_dataset": {
+                "1": [
+                  "07559c092b2e83c48ab43fe69eb3e0b8563e3d6caca861d7e33a61a4ca08874f"
+                ],
+                "9": [
+                  "3545f61ff384c052cc6ab0c6908d7507cc6c55802db20153d35e304e3214a3a2"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:48.073030+00:00"
+          },
+          "candidates": [
+            {
+              "candidate_id": 1,
+              "dataset_id": 1,
+              "dataset_name": "bronze.plant1_generation",
+              "classification": "anomaly_candidate",
+              "run_status": "anomaly",
+              "depth": 1,
+              "lineage_path": [
+                "silver.rejected_plant1_generation",
+                "bronze.plant1_generation"
+              ],
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_score": 85.0,
+              "evidence_rank": 1,
+              "score_components": {
+                "signal_diversity": {
+                  "points": 5,
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ]
+                },
+                "lineage_proximity": {
+                  "depth": 1,
+                  "points": 20,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                  "maximum_points": 20
+                },
+                "run_status_alignment": {
+                  "points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists.",
+                  "maximum_points": 35
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                  "maximum_points": 25
+                }
+              },
+              "supporting_evidence": [
+                {
+                  "incident_anomaly_id": 1,
+                  "event_key": "07559c092b2e83c48ab43fe69eb3e0b8563e3d6caca861d7e33a61a4ca08874f",
+                  "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+                  "dataset_id": 1,
+                  "dataset_name": "bronze.plant1_generation",
+                  "check_type": "duplicates",
+                  "column_name": null,
+                  "severity": "medium",
+                  "message": "Duplicate keys found",
+                  "detected_at": "2026-12-02 23:56:31.503379+00:00",
+                  "is_current": true
+                }
+              ]
+            }
+          ]
+        },
+        "impact": [],
+        "status_history": [
+          {
+            "status_history_id": 5,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.275043+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 1,
+          "impacted_dataset_count": 0,
+          "physical_status_counts": {
+            "present": 0,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 6,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 6,
+            "dataset_id": 10,
+            "dataset_name": "silver.rejected_plant2_generation"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 1,
+            "anomaly_candidates": 1,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [
+            {
+              "dataset_id": 2,
+              "dataset_name": "bronze.plant2_generation",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant2_generation",
+                "bronze.plant2_generation"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate",
+              "evidence_score": 85,
+              "scoring_version": "1.0.0",
+              "score_components": {
+                "run_status_alignment": {
+                  "points": 35,
+                  "maximum_points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists."
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "maximum_points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run."
+                },
+                "signal_diversity": {
+                  "points": 5,
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ],
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence."
+                },
+                "lineage_proximity": {
+                  "points": 20,
+                  "maximum_points": 20,
+                  "depth": 1,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five."
+                }
+              },
+              "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+              "excluded_scoring_signals": [
+                "severity",
+                "run_anomaly_count",
+                "run_error_count"
+              ],
+              "evidence_rank": 1
+            }
+          ],
+          "processing_errors": [],
+          "upstream_observations": [
+            {
+              "dataset_id": 2,
+              "dataset_name": "bronze.plant2_generation",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant2_generation",
+                "bronze.plant2_generation"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate"
+            }
+          ],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 6,
+          "assessment_fingerprint": "4524066a72121a42befcaefea9a8a3a38b60c0c2e7f38a9d26d918c1cbfc44a9",
+          "created": true,
+          "candidate_count": 1,
+          "evidence_links": 1,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 6,
+        "assessment_id": 6,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 10,
+        "root_dataset_name": "silver.rejected_plant2_generation",
+        "impacted_dataset_count": 0,
+        "impacted_datasets": [],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 6,
+        "checked_dataset_count": 0,
+        "changed_dataset_count": 0,
+        "counts": {
+          "present": 0,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 0,
+        "physical_objects": [],
+        "datasets": []
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:48.342156+00:00",
+        "incident": {
+          "incident_id": 6,
+          "fingerprint": "abe4944daa0fcf1912d8965475fc291d0ab43c51c0e757d03ef159b4a51fd2f6",
+          "fingerprint_version": 1,
+          "title": "silver.rejected_plant2_generation: row_count",
+          "description": "Row count 2 exceeds 0",
+          "severity": "high",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:39.940235+00:00",
+          "last_seen_at": "2026-12-02 23:56:39.940235+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "silver.rejected_plant2_generation",
+              "rule_id": 138,
+              "check_type": "row_count",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.287541+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 10,
+          "dataset_name": "silver.rejected_plant2_generation",
+          "source_table": "silver.rejected_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 6,
+            "event_key": "abf03533d2f7dcc2584c8d935b6c2f5b3a827f1160981bdb24f4dbc4a25ebe7d",
+            "source_anomaly_id": 42,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 10,
+            "dataset_name": "silver.rejected_plant2_generation",
+            "rule_id": 138,
+            "check_type": "row_count",
+            "column_name": null,
+            "expected": "<= 0",
+            "actual": "2",
+            "severity": "high",
+            "message": "Row count 2 exceeds 0",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:39.940235+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 6,
+            "root_dataset": {
+              "dataset_id": 10,
+              "dataset_name": "silver.rejected_plant2_generation",
+              "source_table": "silver.rejected_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "4524066a72121a42befcaefea9a8a3a38b60c0c2e7f38a9d26d918c1cbfc44a9",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 1,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 1
+              },
+              "incident": {
+                "dataset_id": 10,
+                "incident_id": 6,
+                "dataset_name": "silver.rejected_plant2_generation"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "abf03533d2f7dcc2584c8d935b6c2f5b3a827f1160981bdb24f4dbc4a25ebe7d"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [
+                {
+                  "path": [
+                    "silver.rejected_plant2_generation",
+                    "bronze.plant2_generation"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 2,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant2_generation",
+                  "max_severity": "medium",
+                  "evidence_rank": 1,
+                  "evidence_score": 85,
+                  "run_error_count": 0,
+                  "scoring_version": "1.0.0",
+                  "score_components": {
+                    "signal_diversity": {
+                      "points": 5,
+                      "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                      "maximum_points": 20,
+                      "distinct_check_types": [
+                        "duplicates"
+                      ]
+                    },
+                    "lineage_proximity": {
+                      "depth": 1,
+                      "points": 20,
+                      "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                      "maximum_points": 20
+                    },
+                    "run_status_alignment": {
+                      "points": 35,
+                      "reason": "Data Quality reports an anomaly and current evidence exists.",
+                      "maximum_points": 35
+                    },
+                    "current_same_run_evidence": {
+                      "points": 25,
+                      "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                      "maximum_points": 25
+                    }
+                  },
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+                  "evidence_classification": "anomaly_candidate",
+                  "excluded_scoring_signals": [
+                    "severity",
+                    "run_anomaly_count",
+                    "run_error_count"
+                  ]
+                }
+              ],
+              "upstream_observations": [
+                {
+                  "path": [
+                    "silver.rejected_plant2_generation",
+                    "bronze.plant2_generation"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 2,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant2_generation",
+                  "max_severity": "medium",
+                  "run_error_count": 0,
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "evidence_classification": "anomaly_candidate"
+                }
+              ],
+              "evidence_event_keys_by_dataset": {
+                "2": [
+                  "27c7ff617704db14a0035003d440b7908fd2179af082b4fafbce6ede5ae023c2"
+                ],
+                "10": [
+                  "abf03533d2f7dcc2584c8d935b6c2f5b3a827f1160981bdb24f4dbc4a25ebe7d"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:48.246713+00:00"
+          },
+          "candidates": [
+            {
+              "candidate_id": 2,
+              "dataset_id": 2,
+              "dataset_name": "bronze.plant2_generation",
+              "classification": "anomaly_candidate",
+              "run_status": "anomaly",
+              "depth": 1,
+              "lineage_path": [
+                "silver.rejected_plant2_generation",
+                "bronze.plant2_generation"
+              ],
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_score": 85.0,
+              "evidence_rank": 1,
+              "score_components": {
+                "signal_diversity": {
+                  "points": 5,
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ]
+                },
+                "lineage_proximity": {
+                  "depth": 1,
+                  "points": 20,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                  "maximum_points": 20
+                },
+                "run_status_alignment": {
+                  "points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists.",
+                  "maximum_points": 35
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                  "maximum_points": 25
+                }
+              },
+              "supporting_evidence": [
+                {
+                  "incident_anomaly_id": 2,
+                  "event_key": "27c7ff617704db14a0035003d440b7908fd2179af082b4fafbce6ede5ae023c2",
+                  "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+                  "dataset_id": 2,
+                  "dataset_name": "bronze.plant2_generation",
+                  "check_type": "duplicates",
+                  "column_name": null,
+                  "severity": "medium",
+                  "message": "Duplicate keys found",
+                  "detected_at": "2026-12-02 23:56:33.642411+00:00",
+                  "is_current": true
+                }
+              ]
+            }
+          ]
+        },
+        "impact": [],
+        "status_history": [
+          {
+            "status_history_id": 6,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.282790+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 1,
+          "impacted_dataset_count": 0,
+          "physical_status_counts": {
+            "present": 0,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 7,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 7,
+            "dataset_id": 11,
+            "dataset_name": "silver.rejected_plant1_weather"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 1,
+            "anomaly_candidates": 1,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [
+            {
+              "dataset_id": 3,
+              "dataset_name": "bronze.plant1_weather",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant1_weather",
+                "bronze.plant1_weather"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate",
+              "evidence_score": 85,
+              "scoring_version": "1.0.0",
+              "score_components": {
+                "run_status_alignment": {
+                  "points": 35,
+                  "maximum_points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists."
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "maximum_points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run."
+                },
+                "signal_diversity": {
+                  "points": 5,
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ],
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence."
+                },
+                "lineage_proximity": {
+                  "points": 20,
+                  "maximum_points": 20,
+                  "depth": 1,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five."
+                }
+              },
+              "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+              "excluded_scoring_signals": [
+                "severity",
+                "run_anomaly_count",
+                "run_error_count"
+              ],
+              "evidence_rank": 1
+            }
+          ],
+          "processing_errors": [],
+          "upstream_observations": [
+            {
+              "dataset_id": 3,
+              "dataset_name": "bronze.plant1_weather",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant1_weather",
+                "bronze.plant1_weather"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate"
+            }
+          ],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 7,
+          "assessment_fingerprint": "ee1000d78347decc6603e372edf333b3c522a9d2c957aab8cfc2bd983f0e339b",
+          "created": true,
+          "candidate_count": 1,
+          "evidence_links": 1,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 7,
+        "assessment_id": 7,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 11,
+        "root_dataset_name": "silver.rejected_plant1_weather",
+        "impacted_dataset_count": 0,
+        "impacted_datasets": [],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 7,
+        "checked_dataset_count": 0,
+        "changed_dataset_count": 0,
+        "counts": {
+          "present": 0,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 0,
+        "physical_objects": [],
+        "datasets": []
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:48.504606+00:00",
+        "incident": {
+          "incident_id": 7,
+          "fingerprint": "f5b142df8e76442aa31b551a6ba2ff580a5b41ffd619e788afa71c731409ccd5",
+          "fingerprint_version": 1,
+          "title": "silver.rejected_plant1_weather: row_count",
+          "description": "Row count 2 exceeds 0",
+          "severity": "high",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:39.982218+00:00",
+          "last_seen_at": "2026-12-02 23:56:39.982218+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "silver.rejected_plant1_weather",
+              "rule_id": 139,
+              "check_type": "row_count",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.294967+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 11,
+          "dataset_name": "silver.rejected_plant1_weather",
+          "source_table": "silver.rejected_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 7,
+            "event_key": "9214275d6737aa10234a986090a2ea0b592407b354c45e07337b0096004f90f3",
+            "source_anomaly_id": 43,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 11,
+            "dataset_name": "silver.rejected_plant1_weather",
+            "rule_id": 139,
+            "check_type": "row_count",
+            "column_name": null,
+            "expected": "<= 0",
+            "actual": "2",
+            "severity": "high",
+            "message": "Row count 2 exceeds 0",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:39.982218+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 7,
+            "root_dataset": {
+              "dataset_id": 11,
+              "dataset_name": "silver.rejected_plant1_weather",
+              "source_table": "silver.rejected_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "ee1000d78347decc6603e372edf333b3c522a9d2c957aab8cfc2bd983f0e339b",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 1,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 1
+              },
+              "incident": {
+                "dataset_id": 11,
+                "incident_id": 7,
+                "dataset_name": "silver.rejected_plant1_weather"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "9214275d6737aa10234a986090a2ea0b592407b354c45e07337b0096004f90f3"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [
+                {
+                  "path": [
+                    "silver.rejected_plant1_weather",
+                    "bronze.plant1_weather"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 3,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant1_weather",
+                  "max_severity": "medium",
+                  "evidence_rank": 1,
+                  "evidence_score": 85,
+                  "run_error_count": 0,
+                  "scoring_version": "1.0.0",
+                  "score_components": {
+                    "signal_diversity": {
+                      "points": 5,
+                      "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                      "maximum_points": 20,
+                      "distinct_check_types": [
+                        "duplicates"
+                      ]
+                    },
+                    "lineage_proximity": {
+                      "depth": 1,
+                      "points": 20,
+                      "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                      "maximum_points": 20
+                    },
+                    "run_status_alignment": {
+                      "points": 35,
+                      "reason": "Data Quality reports an anomaly and current evidence exists.",
+                      "maximum_points": 35
+                    },
+                    "current_same_run_evidence": {
+                      "points": 25,
+                      "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                      "maximum_points": 25
+                    }
+                  },
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+                  "evidence_classification": "anomaly_candidate",
+                  "excluded_scoring_signals": [
+                    "severity",
+                    "run_anomaly_count",
+                    "run_error_count"
+                  ]
+                }
+              ],
+              "upstream_observations": [
+                {
+                  "path": [
+                    "silver.rejected_plant1_weather",
+                    "bronze.plant1_weather"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 3,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant1_weather",
+                  "max_severity": "medium",
+                  "run_error_count": 0,
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "evidence_classification": "anomaly_candidate"
+                }
+              ],
+              "evidence_event_keys_by_dataset": {
+                "3": [
+                  "14661fbc3059141f2a47dae2448e2c9187096978ad003dffa6fdbd357d71b4e8"
+                ],
+                "11": [
+                  "9214275d6737aa10234a986090a2ea0b592407b354c45e07337b0096004f90f3"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:48.407412+00:00"
+          },
+          "candidates": [
+            {
+              "candidate_id": 3,
+              "dataset_id": 3,
+              "dataset_name": "bronze.plant1_weather",
+              "classification": "anomaly_candidate",
+              "run_status": "anomaly",
+              "depth": 1,
+              "lineage_path": [
+                "silver.rejected_plant1_weather",
+                "bronze.plant1_weather"
+              ],
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_score": 85.0,
+              "evidence_rank": 1,
+              "score_components": {
+                "signal_diversity": {
+                  "points": 5,
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ]
+                },
+                "lineage_proximity": {
+                  "depth": 1,
+                  "points": 20,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                  "maximum_points": 20
+                },
+                "run_status_alignment": {
+                  "points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists.",
+                  "maximum_points": 35
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                  "maximum_points": 25
+                }
+              },
+              "supporting_evidence": [
+                {
+                  "incident_anomaly_id": 3,
+                  "event_key": "14661fbc3059141f2a47dae2448e2c9187096978ad003dffa6fdbd357d71b4e8",
+                  "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+                  "dataset_id": 3,
+                  "dataset_name": "bronze.plant1_weather",
+                  "check_type": "duplicates",
+                  "column_name": null,
+                  "severity": "medium",
+                  "message": "Duplicate keys found",
+                  "detected_at": "2026-12-02 23:56:34.763077+00:00",
+                  "is_current": true
+                }
+              ]
+            }
+          ]
+        },
+        "impact": [],
+        "status_history": [
+          {
+            "status_history_id": 7,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.290283+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 1,
+          "impacted_dataset_count": 0,
+          "physical_status_counts": {
+            "present": 0,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    },
+    {
+      "incident_id": 8,
+      "rca": {
+        "status": "completed",
+        "analysis": {
+          "incident": {
+            "incident_id": 8,
+            "dataset_id": 12,
+            "dataset_name": "silver.rejected_plant2_weather"
+          },
+          "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+          "summary": {
+            "total_upstream_datasets": 1,
+            "anomaly_candidates": 1,
+            "processing_errors": 0,
+            "clean": 0,
+            "not_observed": 0,
+            "inconsistent_records": 0
+          },
+          "root_cause_candidates": [
+            {
+              "dataset_id": 4,
+              "dataset_name": "bronze.plant2_weather",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant2_weather",
+                "bronze.plant2_weather"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate",
+              "evidence_score": 85,
+              "scoring_version": "1.0.0",
+              "score_components": {
+                "run_status_alignment": {
+                  "points": 35,
+                  "maximum_points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists."
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "maximum_points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run."
+                },
+                "signal_diversity": {
+                  "points": 5,
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ],
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence."
+                },
+                "lineage_proximity": {
+                  "points": 20,
+                  "maximum_points": 20,
+                  "depth": 1,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five."
+                }
+              },
+              "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+              "excluded_scoring_signals": [
+                "severity",
+                "run_anomaly_count",
+                "run_error_count"
+              ],
+              "evidence_rank": 1
+            }
+          ],
+          "processing_errors": [],
+          "upstream_observations": [
+            {
+              "dataset_id": 4,
+              "dataset_name": "bronze.plant2_weather",
+              "layer": "bronze",
+              "depth": 1,
+              "path": [
+                "silver.rejected_plant2_weather",
+                "bronze.plant2_weather"
+              ],
+              "run_status": "anomaly",
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_classification": "anomaly_candidate"
+            }
+          ],
+          "analysis_mode": "read_only",
+          "engine_version": "1.0.0",
+          "evidence_type": "logical_lineage_and_same_run_data_quality",
+          "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated."
+        },
+        "persistence": {
+          "status": "completed",
+          "assessment_id": 8,
+          "assessment_fingerprint": "dda3b3a75b4b708072ccf324598ea9d7ddd7584429d574755f4322f541bba168",
+          "created": true,
+          "candidate_count": 1,
+          "evidence_links": 1,
+          "engine_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "incident_root_dataset_id_changed": false,
+          "original_evidence_relationships_changed": false
+        }
+      },
+      "impact": {
+        "status": "completed",
+        "incident_id": 8,
+        "assessment_id": 8,
+        "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+        "root_dataset_id": 12,
+        "root_dataset_name": "silver.rejected_plant2_weather",
+        "impacted_dataset_count": 0,
+        "impacted_datasets": [],
+        "impact_type": "logical_downstream",
+        "physical_verification": "pending"
+      },
+      "physical_verification": {
+        "status": "completed",
+        "incident_id": 8,
+        "checked_dataset_count": 0,
+        "changed_dataset_count": 0,
+        "counts": {
+          "present": 0,
+          "missing": 0,
+          "unknown": 0
+        },
+        "physical_object_count": 0,
+        "physical_objects": [],
+        "datasets": []
+      },
+      "report": {
+        "report_schema_version": "1.0",
+        "generated_at": "2026-12-02 23:56:48.670210+00:00",
+        "incident": {
+          "incident_id": 8,
+          "fingerprint": "ef792f792541e8f1bb49f60da1dee65d6707c1a9b878cf1493dd15fd2f59d39a",
+          "fingerprint_version": 1,
+          "title": "silver.rejected_plant2_weather: row_count",
+          "description": "Row count 2 exceeds 0",
+          "severity": "high",
+          "status": "open",
+          "root_dataset_id": null,
+          "evidence_score": null,
+          "first_seen_at": "2026-12-02 23:56:40.024022+00:00",
+          "last_seen_at": "2026-12-02 23:56:40.024022+00:00",
+          "occurrence_count": 1,
+          "details": {
+            "initial_run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "root_cause_status": "not_assessed",
+            "fingerprint_version": 1,
+            "created_by_component": "incident_ingestion",
+            "fingerprint_identity": {
+              "dataset": "silver.rejected_plant2_weather",
+              "rule_id": 140,
+              "check_type": "row_count",
+              "column_name": null
+            }
+          },
+          "created_at": "2026-12-02 23:56:47.204610+00:00",
+          "updated_at": "2026-12-02 23:56:47.302355+00:00",
+          "resolved_at": null
+        },
+        "root_dataset": {
+          "dataset_id": 12,
+          "dataset_name": "silver.rejected_plant2_weather",
+          "source_table": "silver.rejected_records"
+        },
+        "evidence": [
+          {
+            "incident_anomaly_id": 8,
+            "event_key": "e2df42d25db6cba47b8d52b394c72f758e0819cc0b896017a940ee157daf05ec",
+            "source_anomaly_id": 44,
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "dataset_id": 12,
+            "dataset_name": "silver.rejected_plant2_weather",
+            "rule_id": 140,
+            "check_type": "row_count",
+            "column_name": null,
+            "expected": "<= 0",
+            "actual": "2",
+            "severity": "high",
+            "message": "Row count 2 exceeds 0",
+            "details": {},
+            "detected_at": "2026-12-02 23:56:40.024022+00:00",
+            "relationship_type": "supporting",
+            "is_current": true,
+            "first_linked_at": "2026-12-02 23:56:47.204610+00:00",
+            "last_linked_at": "2026-12-02 23:56:47.204610+00:00"
+          }
+        ],
+        "rca": {
+          "assessment": {
+            "assessment_id": 8,
+            "root_dataset": {
+              "dataset_id": 12,
+              "dataset_name": "silver.rejected_plant2_weather",
+              "source_table": "silver.rejected_records"
+            },
+            "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+            "engine_version": "1.0.0",
+            "scoring_version": "1.0.0",
+            "assessment_fingerprint": "dda3b3a75b4b708072ccf324598ea9d7ddd7584429d574755f4322f541bba168",
+            "analysis_result": {
+              "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+              "summary": {
+                "clean": 0,
+                "not_observed": 0,
+                "processing_errors": 0,
+                "anomaly_candidates": 1,
+                "inconsistent_records": 0,
+                "total_upstream_datasets": 1
+              },
+              "incident": {
+                "dataset_id": 12,
+                "incident_id": 8,
+                "dataset_name": "silver.rejected_plant2_weather"
+              },
+              "limitations": "This analysis uses logical lineage reachability and Data Quality observations for the supplied run_id. It does not prove ETL execution, physical publication, or causality. Results are candidates, not confirmed root causes. No evidence score is calculated.",
+              "analysis_mode": "read_only",
+              "evidence_type": "logical_lineage_and_same_run_data_quality",
+              "engine_version": "1.0.0",
+              "root_event_keys": [
+                "e2df42d25db6cba47b8d52b394c72f758e0819cc0b896017a940ee157daf05ec"
+              ],
+              "scoring_version": "1.0.0",
+              "processing_errors": [],
+              "root_cause_candidates": [
+                {
+                  "path": [
+                    "silver.rejected_plant2_weather",
+                    "bronze.plant2_weather"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 4,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant2_weather",
+                  "max_severity": "medium",
+                  "evidence_rank": 1,
+                  "evidence_score": 85,
+                  "run_error_count": 0,
+                  "scoring_version": "1.0.0",
+                  "score_components": {
+                    "signal_diversity": {
+                      "points": 5,
+                      "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                      "maximum_points": 20,
+                      "distinct_check_types": [
+                        "duplicates"
+                      ]
+                    },
+                    "lineage_proximity": {
+                      "depth": 1,
+                      "points": 20,
+                      "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                      "maximum_points": 20
+                    },
+                    "run_status_alignment": {
+                      "points": 35,
+                      "reason": "Data Quality reports an anomaly and current evidence exists.",
+                      "maximum_points": 35
+                    },
+                    "current_same_run_evidence": {
+                      "points": 25,
+                      "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                      "maximum_points": 25
+                    }
+                  },
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "score_interpretation": "Heuristic evidence strength; not a probability, confirmed root cause, or proof of causality.",
+                  "evidence_classification": "anomaly_candidate",
+                  "excluded_scoring_signals": [
+                    "severity",
+                    "run_anomaly_count",
+                    "run_error_count"
+                  ]
+                }
+              ],
+              "upstream_observations": [
+                {
+                  "path": [
+                    "silver.rejected_plant2_weather",
+                    "bronze.plant2_weather"
+                  ],
+                  "depth": 1,
+                  "layer": "bronze",
+                  "dataset_id": 4,
+                  "run_status": "anomaly",
+                  "check_types": [
+                    "duplicates"
+                  ],
+                  "dataset_name": "bronze.plant2_weather",
+                  "max_severity": "medium",
+                  "run_error_count": 0,
+                  "run_anomaly_count": 1,
+                  "live_anomaly_count": 1,
+                  "evidence_classification": "anomaly_candidate"
+                }
+              ],
+              "evidence_event_keys_by_dataset": {
+                "4": [
+                  "25a3299b54aa19113a8c100e3bb7076f7cb38a749ee9300068a61b328c2fce4a"
+                ],
+                "12": [
+                  "e2df42d25db6cba47b8d52b394c72f758e0819cc0b896017a940ee157daf05ec"
+                ]
+              }
+            },
+            "created_at": "2026-12-02 23:56:48.561871+00:00"
+          },
+          "candidates": [
+            {
+              "candidate_id": 4,
+              "dataset_id": 4,
+              "dataset_name": "bronze.plant2_weather",
+              "classification": "anomaly_candidate",
+              "run_status": "anomaly",
+              "depth": 1,
+              "lineage_path": [
+                "silver.rejected_plant2_weather",
+                "bronze.plant2_weather"
+              ],
+              "run_anomaly_count": 1,
+              "run_error_count": 0,
+              "live_anomaly_count": 1,
+              "max_severity": "medium",
+              "check_types": [
+                "duplicates"
+              ],
+              "evidence_score": 85.0,
+              "evidence_rank": 1,
+              "score_components": {
+                "signal_diversity": {
+                  "points": 5,
+                  "reason": "Five points per distinct check type, capped at twenty. Different checks are a diversity signal, not proof of statistical independence.",
+                  "maximum_points": 20,
+                  "distinct_check_types": [
+                    "duplicates"
+                  ]
+                },
+                "lineage_proximity": {
+                  "depth": 1,
+                  "points": 20,
+                  "reason": "Proximity points decrease by five for each lineage level, reaching zero at depth five.",
+                  "maximum_points": 20
+                },
+                "run_status_alignment": {
+                  "points": 35,
+                  "reason": "Data Quality reports an anomaly and current evidence exists.",
+                  "maximum_points": 35
+                },
+                "current_same_run_evidence": {
+                  "points": 25,
+                  "reason": "1 current evidence snapshot(s) exist for this dataset and run.",
+                  "maximum_points": 25
+                }
+              },
+              "supporting_evidence": [
+                {
+                  "incident_anomaly_id": 4,
+                  "event_key": "25a3299b54aa19113a8c100e3bb7076f7cb38a749ee9300068a61b328c2fce4a",
+                  "run_id": "manual__2026-12-02T23:49:27.303300+00:00",
+                  "dataset_id": 4,
+                  "dataset_name": "bronze.plant2_weather",
+                  "check_type": "duplicates",
+                  "column_name": null,
+                  "severity": "medium",
+                  "message": "Duplicate keys found",
+                  "detected_at": "2026-12-02 23:56:35.401968+00:00",
+                  "is_current": true
+                }
+              ]
+            }
+          ]
+        },
+        "impact": [],
+        "status_history": [
+          {
+            "status_history_id": 8,
+            "previous_status": null,
+            "new_status": "open",
+            "changed_at": "2026-12-02 23:56:47.298326+00:00",
+            "changed_by": "data_black_box:incident_ingestion",
+            "change_reason": "Incident ingestion from Data Quality run manual__2026-12-02T23:49:27.303300+00:00",
+            "details": {
+              "source": "database_trigger",
+              "operation": "INSERT",
+              "database_user": "shahd"
+            }
+          }
+        ],
+        "summary": {
+          "evidence_count": 1,
+          "current_evidence_count": 1,
+          "historical_evidence_count": 0,
+          "candidate_count": 1,
+          "impacted_dataset_count": 0,
+          "physical_status_counts": {
+            "present": 0,
+            "missing": 0,
+            "unknown": 0
+          },
+          "status_history_count": 1
+        }
+      }
+    }
+  ],
+  "notification_delivery_performed": false
+}

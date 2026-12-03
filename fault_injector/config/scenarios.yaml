@@ -1,0 +1,172 @@
+# Data Black Box - Fault scenario catalogue (owner: Menna)
+#
+# Each scenario = one controlled fault + what the Data Black Box MUST detect.
+# Dataset / check names are exactly those of data_quality/config/rules.yaml,
+# so a scenario is a contract between the Fault Injector (Menna), the Data
+# Quality engine (Hana) and Incident Intelligence (Sara).
+#
+#   expected.bronze     signals in the DQ run executed right after injection
+#                       (run_id = fault key)
+#   expected.after_etl  signals after the Silver/Gold ETL re-ran on the faulty
+#                       Bronze data (run_id = <fault key>-etl; needs --with-etl)
+#   etl_expectation     publishes | publishes_with_rejections | refuses_to_publish
+#   expected_root       the dataset RCA / impact analysis should point at
+#
+# A signal matches on the keys given: dataset, check, column, severity.
+# Expectations below were verified on the full Kaggle dataset (142,917 Bronze
+# rows) with the real Spark ETL, DQ engine and Incident Intelligence modules.
+
+version: 1
+
+scenarios:
+
+  api_schema_change:
+    title: "API changed the data shape (DC_POWER renamed)"
+    story: >
+      The inverter API of Plant 1 starts sending DC_POWER as DC_POWER_KW for 10% of
+      messages. Bronze schema check sees an unknown field, DC_POWER becomes NULL, the
+      ETL quarantines those rows and Silver/Gold are built on less data.
+    story_ar: >
+      الـAPI بتاع محطة 1 غيّر اسم الحقل DC_POWER لـ DC_POWER_KW في 10% من الرسائل.
+      الـSchema check في Bronze بيكشف حقل جديد، والـDC_POWER بيبقى NULL، والـETL
+      بيعزل الصفوف دي في rejected_records، فالـSilver/Gold بيتبنوا على داتا ناقصة.
+    fault: {type: schema_drift, dataset: bronze.plant1_generation, field: DC_POWER,
+            new_field: DC_POWER_KW, pct: 10}
+    expected:
+      bronze:
+        - {dataset: bronze.plant1_generation, check: schema, severity: critical}
+        - {dataset: bronze.plant1_generation, check: null_rate, column: DC_POWER, severity: high}
+      after_etl:
+        - {dataset: silver.rejected_plant1_generation, check: row_count, severity: high}
+    etl_expectation: publishes_with_rejections
+    expected_root: bronze.plant1_generation
+
+  sensor_nulls:
+    title: "Weather sensor sends NULL temperatures"
+    story: >
+      The Plant 2 weather station stops reporting AMBIENT_TEMPERATURE for 15% of
+      readings. Bronze null-rate check fails and the ETL quarantines the rows.
+    story_ar: >
+      محطة الطقس في محطة 2 بطّلت تبعت AMBIENT_TEMPERATURE في 15% من القراءات.
+      الـNull-rate check في Bronze بيفشل والـETL بيعزل الصفوف دي.
+    fault: {type: null_injection, dataset: bronze.plant2_weather, field: AMBIENT_TEMPERATURE, pct: 15}
+    expected:
+      bronze:
+        - {dataset: bronze.plant2_weather, check: null_rate, column: AMBIENT_TEMPERATURE, severity: high}
+      after_etl:
+        - {dataset: silver.rejected_plant2_weather, check: row_count, severity: high}
+    etl_expectation: publishes_with_rejections
+    expected_root: bronze.plant2_weather
+
+  producer_replay:
+    title: "Kafka producer replays messages (duplicates)"
+    story: >
+      A producer retry re-sends 5% of Plant 2 generation messages. Bronze duplicate-key
+      check (DATE_TIME, SOURCE_KEY) fires; the ETL keeps one row per key and
+      quarantines the superseded copies.
+    story_ar: >
+      الـProducer عمل retry وبعت 5% من رسائل توليد محطة 2 تاني. الـDuplicate check
+      في Bronze بيكشفها، والـETL بيسيب نسخة واحدة لكل مفتاح ويعزل الباقي.
+    fault: {type: duplicate_records, dataset: bronze.plant2_generation, pct: 5}
+    expected:
+      bronze:
+        - {dataset: bronze.plant2_generation, check: duplicates, severity: medium}
+      after_etl:
+        - {dataset: silver.rejected_plant2_generation, check: row_count, severity: high}
+    etl_expectation: publishes_with_rejections
+    expected_root: bronze.plant2_generation
+
+  irradiation_calibration:
+    title: "Irradiation sensor calibration error (x10) - silent dashboard corruption"
+    story: >
+      The Plant 1 irradiation sensor multiplies 5% of daytime readings by 10. Values
+      are positive, so the ETL does NOT reject them: they flow into Silver and inflate
+      Gold avg_irradiation, making yield_per_irradiation on the dashboard wrong.
+      Range and drift checks must catch it at Bronze and again at Silver.
+    story_ar: >
+      حساس الإشعاع في محطة 1 بيضرب 5% من قراءات النهار في 10. القيم موجبة فالـETL
+      مش بيرفضها، فبتعدّي للـSilver وبتبوّظ avg_irradiation في Gold، والـDashboard
+      بتطلع yield_per_irradiation غلط. الـRange والـDrift checks لازم يمسكوها.
+    fault: {type: out_of_range, dataset: bronze.plant1_weather, field: IRRADIATION,
+            multiplier: 10, pct: 5}
+    expected:
+      bronze:
+        - {dataset: bronze.plant1_weather, check: range, column: IRRADIATION, severity: medium}
+        - {dataset: bronze.plant1_weather, check: distribution_drift, column: IRRADIATION}
+      after_etl:
+        - {dataset: silver.plant1_weather, check: range, column: irradiation, severity: medium}
+    etl_expectation: publishes
+    expected_root: bronze.plant1_weather
+
+  negative_power:
+    title: "Inverter reports negative DC power"
+    story: >
+      A firmware bug flips the sign of DC_POWER for 5% of non-zero Plant 2 readings.
+      Bronze range check (min 0) fires and the ETL quarantines negative values.
+    story_ar: >
+      Bug في الـfirmware بيقلب إشارة DC_POWER لـ5% من قراءات محطة 2. الـRange check
+      (أقل قيمة 0) بيكشفها والـETL بيعزل القيم السالبة.
+    fault: {type: out_of_range, dataset: bronze.plant2_generation, field: DC_POWER,
+            multiplier: -1, pct: 5}
+    expected:
+      bronze:
+        - {dataset: bronze.plant2_generation, check: range, column: DC_POWER, severity: medium}
+      after_etl:
+        - {dataset: silver.rejected_plant2_generation, check: row_count, severity: high}
+    etl_expectation: publishes_with_rejections
+    expected_root: bronze.plant2_generation
+
+  text_in_numeric:
+    title: "Source sends 'N/A' text in a numeric field"
+    story: >
+      3% of Plant 1 AC_POWER values arrive as the text 'N/A'. Bronze data-type check
+      fires; the ETL casts them to NULL and quarantines the rows.
+    story_ar: >
+      3% من قيم AC_POWER في محطة 1 وصلت كنص 'N/A'. الـData-type check بيكشفها،
+      والـETL بيحولها NULL ويعزل الصفوف.
+    fault: {type: type_corruption, dataset: bronze.plant1_generation, field: AC_POWER,
+            value: "N/A", pct: 3}
+    expected:
+      bronze:
+        - {dataset: bronze.plant1_generation, check: data_type, column: AC_POWER, severity: high}
+      after_etl:
+        - {dataset: silver.rejected_plant1_generation, check: row_count, severity: high}
+    etl_expectation: publishes_with_rejections
+    expected_root: bronze.plant1_generation
+
+  partial_load:
+    title: "Partial load - 30% of weather data never arrives"
+    story: >
+      A network outage loses 30% of Plant 1 weather messages. Bronze row-count check
+      fails against the learned baseline (needs 3 clean runs); after the ETL the
+      Silver weather dataset shrinks by the same amount.
+    story_ar: >
+      انقطاع شبكة ضيّع 30% من رسائل الطقس لمحطة 1. الـRow-count check بيفشل مقارنة
+      بالـbaseline (محتاج 3 runs نضيفة)، وبعد الـETL الـSilver بيقل بنفس النسبة.
+    fault: {type: volume_drop, dataset: bronze.plant1_weather, pct: 30}
+    expected:
+      bronze:
+        - {dataset: bronze.plant1_weather, check: row_count, severity: high}
+      after_etl:
+        - {dataset: silver.plant1_weather, check: row_count, severity: high}
+    etl_expectation: publishes
+    expected_root: bronze.plant1_weather
+
+  inverter_outage:
+    title: "One inverter goes offline - ETL refuses to publish"
+    story: >
+      Inverter 1BY6WEcLGh8j5v7 of Plant 1 disappears completely (all its rows). Bronze
+      only loses ~4.5% of rows, which is inside the 20% row-count tolerance, so no
+      Bronze rule fires (a documented detection gap). The ETL's 22-inverter gate then
+      refuses to publish Silver/Gold - the 'ETL failed' part of the project story.
+    story_ar: >
+      Inverter واحد في محطة 1 وقع خالص. Bronze خسر ~4.5% بس من الصفوف (جوه حد الـ20%)
+      فمفيش rule في Bronze بتكشفه - ده gap موثّق. بعدها الـETL بيرفض ينشر Silver/Gold
+      لأن عدد الـinverters بقى 21 بدل 22 - ده جزء "الـETL فشل" في قصة المشروع.
+    fault: {type: volume_drop, dataset: bronze.plant1_generation,
+            source_key: 1BY6WEcLGh8j5v7, pct: 100}
+    expected:
+      bronze: []
+      after_etl: []
+    etl_expectation: refuses_to_publish
+    expected_root: bronze.plant1_generation

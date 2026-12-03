@@ -1,0 +1,29 @@
+{
+    "Image":  "apache/spark:3.5.7",
+    "Env":  [
+                "POSTGRES_PORT=5432",
+                "POSTGRES_DB=bronze_db",
+                "POSTGRES_USER=shahd",
+                "POSTGRES_PASSWORD=local_review_password",
+                "POSTGRES_HOST=postgres",
+                "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/opt/java/openjdk",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "JAVA_VERSION=jdk-11.0.27+6",
+                "SPARK_TGZ_URL=https://www.apache.org/dyn/closer.lua/spark/spark-3.5.7/spark-3.5.7-bin-hadoop3.tgz?action=download",
+                "SPARK_TGZ_ASC_URL=https://www.apache.org/dyn/closer.lua/spark/spark-3.5.7/spark-3.5.7-bin-hadoop3.tgz.asc?action=download",
+                "GPG_KEY=564CA14951C29266889F9C5B90E2BA86F7A9B307",
+                "SPARK_HOME=/opt/spark"
+            ],
+    "Entrypoint":  [
+                       "/opt/entrypoint.sh"
+                   ],
+    "Cmd":  [
+                "tail",
+                "-f",
+                "/dev/null"
+            ],
+    "WorkingDir":  "/app"
+}

@@ -1,0 +1,326 @@
+{
+  "scenario": "text_in_numeric",
+  "title": "Source sends 'N/A' text in a numeric field",
+  "story": "3% of Plant 1 AC_POWER values arrive as the text 'N/A'. Bronze data-type check fires; the ETL casts them to NULL and quarantines the rows.\n",
+  "started_at": "2026-12-02T21:26:52.104764+00:00",
+  "fault": {
+    "fault_key": "fault-type-corruption-805c58515f",
+    "fault_type": "type_corruption",
+    "dataset": "bronze.plant1_generation",
+    "topic": "solar-plant-1-generation",
+    "mode": "db",
+    "params": {
+      "pct": 3.0,
+      "field": "AC_POWER",
+      "value": "N/A",
+      "seed": "dbb"
+    },
+    "scenario": "text_in_numeric",
+    "dry_run": false,
+    "dataset_rows": 68778,
+    "selected_rows": 2064,
+    "sample": [
+      {
+        "bronze_id": 43802,
+        "before": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "06-06-2020 02:45",
+          "SOURCE_KEY": "zVJPv84UY57bAof",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7279090"
+        },
+        "after": {
+          "AC_POWER": "N/A",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "06-06-2020 02:45",
+          "SOURCE_KEY": "zVJPv84UY57bAof",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7279090"
+        }
+      },
+      {
+        "bronze_id": 6227,
+        "before": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "18-05-2020 02:30",
+          "SOURCE_KEY": "WRmjgnKYAwPKWDb",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7049104"
+        },
+        "after": {
+          "AC_POWER": "N/A",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "18-05-2020 02:30",
+          "SOURCE_KEY": "WRmjgnKYAwPKWDb",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7049104"
+        }
+      },
+      {
+        "bronze_id": 49039,
+        "before": {
+          "AC_POWER": "1024.657143",
+          "DC_POWER": "10482",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "08-06-2020 15:00",
+          "SOURCE_KEY": "sjndEbLyjtCKgGv",
+          "DAILY_YIELD": "6955.285714",
+          "TOTAL_YIELD": "7199509.286"
+        },
+        "after": {
+          "AC_POWER": "N/A",
+          "DC_POWER": "10482",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "08-06-2020 15:00",
+          "SOURCE_KEY": "sjndEbLyjtCKgGv",
+          "DAILY_YIELD": "6955.285714",
+          "TOTAL_YIELD": "7199509.286"
+        }
+      }
+    ],
+    "fault_id": 14,
+    "affected_rows": 2064,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-type-corruption-805c58515f",
+      "dq_status": "failed",
+      "engine_ok": true,
+      "anomalies": 1,
+      "verdict": "DETECTED",
+      "expected_count": 1,
+      "found_count": 1,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant1_generation",
+            "check": "data_type",
+            "column": "AC_POWER",
+            "severity": "high"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_generation",
+            "check": "data_type",
+            "column": "AC_POWER",
+            "severity": "high",
+            "expected": "<= 0",
+            "actual": "0.030",
+            "message": "2064 non-numeric values in AC_POWER",
+            "anomaly_id": 35
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 1
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-type-corruption-805c58515f",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 1,
+        "incidents_created": 1,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          23
+        ],
+        "notifications_enqueued": 1,
+        "notification_ids": [
+          45
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 23,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_generation",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_generation",
+          "impacted_datasets": [
+            "silver.plant1_generation",
+            "silver.rejected_plant1_generation",
+            "gold.daily_generation",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_generation: data_type (AC_POWER)",
+          "severity": "high",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_generation"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant1_generation",
+      "observed_roots": [
+        "bronze.plant1_generation"
+      ],
+      "verdict": "CORRECT"
+    },
+    "after_etl": {
+      "etl": {
+        "command": "/home/claude/harness/run_etl.sh",
+        "exit_code": 0,
+        "published": true,
+        "refused_by_quality_gate": false,
+        "log_tail": "QA topic=solar-plant-1-generation | Bronze=68778 Silver=66714 Rejected=2064 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-1-weather | Bronze=3182 Silver=3182 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-generation | Bronze=67698 Silver=67698 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-weather | Bronze=3259 Silver=3259 Rejected=0 Cutoff-excluded=0 | PASS\nAtomic publish completed successfully\netl_exit=0"
+      },
+      "etl_expectation": "publishes_with_rejections",
+      "etl_behaviour_as_expected": true,
+      "dq": {
+        "run_id": "fault-type-corruption-805c58515f-etl",
+        "dq_status": "failed",
+        "verdict": "DETECTED",
+        "expected_count": 1,
+        "found_count": 1,
+        "recall": 1.0,
+        "found": [
+          {
+            "expected": {
+              "dataset": "silver.rejected_plant1_generation",
+              "check": "row_count",
+              "severity": "high"
+            },
+            "anomaly": {
+              "dataset": "silver.rejected_plant1_generation",
+              "check": "row_count",
+              "column": null,
+              "severity": "high",
+              "expected": "<= 0",
+              "actual": "2064",
+              "message": "Row count 2064 exceeds 0",
+              "anomaly_id": 37
+            }
+          }
+        ],
+        "missing": [],
+        "additional_anomalies": [
+          {
+            "dataset": "bronze.plant1_generation",
+            "check": "data_type",
+            "column": "AC_POWER",
+            "severity": "high",
+            "expected": "<= 0",
+            "actual": "0.030",
+            "message": "2064 non-numeric values in AC_POWER",
+            "anomaly_id": 36
+          }
+        ],
+        "outside_blast_radius": [],
+        "anomaly_total": 2
+      },
+      "incidents": {
+        "ingestion": {
+          "run_id": "fault-type-corruption-805c58515f-etl",
+          "status": "completed",
+          "data_quality_dataset_runs": 15,
+          "processed_anomalies": 2,
+          "incidents_created": 1,
+          "existing_incidents_reused": 1,
+          "historical_events_replayed": 0,
+          "anomalies_skipped_missing_dataset": 0,
+          "incident_ids": [
+            23,
+            24
+          ],
+          "notifications_enqueued": 1,
+          "notification_ids": [
+            46
+          ],
+          "database_transaction": "committed"
+        },
+        "incidents": [
+          {
+            "incident_id": 23,
+            "rca_status": "completed",
+            "rca_incident_dataset": "bronze.plant1_generation",
+            "rca_candidates": [],
+            "impact_root_dataset": "bronze.plant1_generation",
+            "impacted_datasets": [
+              "silver.plant1_generation",
+              "silver.rejected_plant1_generation",
+              "gold.daily_generation",
+              "gold.daily_plant_performance"
+            ],
+            "title": "bronze.plant1_generation: data_type (AC_POWER)",
+            "severity": "high",
+            "evidence_score": null,
+            "root_dataset": "bronze.plant1_generation"
+          },
+          {
+            "incident_id": 24,
+            "rca_status": "completed",
+            "rca_incident_dataset": "silver.rejected_plant1_generation",
+            "rca_candidates": [
+              {
+                "dataset": "bronze.plant1_generation",
+                "score": 85,
+                "rank": 1
+              }
+            ],
+            "impact_root_dataset": "silver.rejected_plant1_generation",
+            "impacted_datasets": [],
+            "title": "silver.rejected_plant1_generation: row_count",
+            "severity": "high",
+            "evidence_score": null,
+            "root_dataset": "silver.rejected_plant1_generation"
+          }
+        ]
+      }
+    },
+    "reset": {
+      "fault_key": "fault-type-corruption-805c58515f",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 2064,
+      "rows_still_pending": 0,
+      "notes": {
+        "restored": 2064
+      }
+    },
+    "restore_etl": {
+      "command": "/home/claude/harness/run_etl.sh",
+      "exit_code": 0,
+      "published": true,
+      "refused_by_quality_gate": false,
+      "log_tail": "QA topic=solar-plant-1-generation | Bronze=68778 Silver=68778 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-1-weather | Bronze=3182 Silver=3182 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-generation | Bronze=67698 Silver=67698 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-weather | Bronze=3259 Silver=3259 Rejected=0 Cutoff-excluded=0 | PASS\nAtomic publish completed successfully\netl_exit=0"
+    },
+    "recovery": {
+      "run_id": "fault-type-corruption-805c58515f-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 23,
+        "status": "resolved"
+      },
+      {
+        "incident_id": 24,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:31:23.567243+00:00",
+  "duration_seconds": 271.5
+}

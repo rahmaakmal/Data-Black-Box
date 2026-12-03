@@ -1,0 +1,201 @@
+{
+  "scenario": "producer_replay",
+  "title": "Kafka producer replays messages (duplicates)",
+  "story": "A producer retry re-sends 5% of Plant 2 generation messages. Bronze duplicate-key check (DATE_TIME, SOURCE_KEY) fires; the ETL keeps one row per key and quarantines the superseded copies.\n",
+  "started_at": "2026-12-02T21:03:02.078980+00:00",
+  "fault": {
+    "fault_key": "fault-duplicate-records-819b984e9b",
+    "fault_type": "duplicate_records",
+    "dataset": "bronze.plant2_generation",
+    "topic": "solar-plant-2-generation",
+    "mode": "db",
+    "params": {
+      "pct": 5.0,
+      "seed": "dbb"
+    },
+    "scenario": "producer_replay",
+    "dry_run": false,
+    "dataset_rows": 67698,
+    "selected_rows": 3385,
+    "sample": [
+      {
+        "bronze_id": 138716,
+        "before": {
+          "AC_POWER": "656.89333333333343",
+          "DC_POWER": "670.62666666666655",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-17 13:15:00",
+          "SOURCE_KEY": "Et9kgGMDl729KT4",
+          "DAILY_YIELD": "2547.6",
+          "TOTAL_YIELD": "1852689.6"
+        },
+        "after": {
+          "AC_POWER": "656.89333333333343",
+          "DC_POWER": "670.62666666666655",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-17 13:15:00",
+          "SOURCE_KEY": "Et9kgGMDl729KT4",
+          "DAILY_YIELD": "2547.6",
+          "TOTAL_YIELD": "1852689.6"
+        }
+      },
+      {
+        "bronze_id": 111561,
+        "before": {
+          "AC_POWER": "355.95333333333332",
+          "DC_POWER": "362.70000000000005",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-04 16:30:00",
+          "SOURCE_KEY": "rrq4fwE8jgrTyWY",
+          "DAILY_YIELD": "6269.9333333333334",
+          "TOTAL_YIELD": "121079119.93333334"
+        },
+        "after": {
+          "AC_POWER": "355.95333333333332",
+          "DC_POWER": "362.70000000000005",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-04 16:30:00",
+          "SOURCE_KEY": "rrq4fwE8jgrTyWY",
+          "DAILY_YIELD": "6269.9333333333334",
+          "TOTAL_YIELD": "121079119.93333334"
+        }
+      },
+      {
+        "bronze_id": 96437,
+        "before": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-05-28 05:45:00",
+          "SOURCE_KEY": "V94E5Ben1TlhnDV",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "1412183029"
+        },
+        "after": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-05-28 05:45:00",
+          "SOURCE_KEY": "V94E5Ben1TlhnDV",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "1412183029"
+        }
+      }
+    ],
+    "fault_id": 4,
+    "affected_rows": 3385,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-duplicate-records-819b984e9b",
+      "dq_status": "anomalies",
+      "engine_ok": true,
+      "anomalies": 1,
+      "verdict": "DETECTED",
+      "expected_count": 1,
+      "found_count": 1,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant2_generation",
+            "check": "duplicates",
+            "severity": "medium"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant2_generation",
+            "check": "duplicates",
+            "column": null,
+            "severity": "medium",
+            "expected": "0",
+            "actual": "3385",
+            "message": "Duplicate keys found",
+            "anomaly_id": 9
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 1
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-duplicate-records-819b984e9b",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 1,
+        "incidents_created": 1,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          4
+        ],
+        "notifications_enqueued": 1,
+        "notification_ids": [
+          7
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 4,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant2_generation",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant2_generation",
+          "impacted_datasets": [
+            "silver.plant2_generation",
+            "silver.rejected_plant2_generation",
+            "gold.daily_generation",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant2_generation: duplicates",
+          "severity": "medium",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant2_generation"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant2_generation",
+      "observed_roots": [
+        "bronze.plant2_generation"
+      ],
+      "verdict": "CORRECT"
+    },
+    "reset": {
+      "fault_key": "fault-duplicate-records-819b984e9b",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 3385,
+      "rows_still_pending": 0,
+      "notes": {
+        "removed injected row": 3385
+      }
+    },
+    "recovery": {
+      "run_id": "fault-duplicate-records-819b984e9b-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 4,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:03:11.003010+00:00",
+  "duration_seconds": 8.9
+}

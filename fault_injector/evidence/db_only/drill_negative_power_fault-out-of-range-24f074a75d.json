@@ -1,0 +1,204 @@
+{
+  "scenario": "negative_power",
+  "title": "Inverter reports negative DC power",
+  "story": "A firmware bug flips the sign of DC_POWER for 5% of non-zero Plant 2 readings. Bronze range check (min 0) fires and the ETL quarantines negative values.\n",
+  "started_at": "2026-12-02T21:03:18.306613+00:00",
+  "fault": {
+    "fault_key": "fault-out-of-range-24f074a75d",
+    "fault_type": "out_of_range",
+    "dataset": "bronze.plant2_generation",
+    "topic": "solar-plant-2-generation",
+    "mode": "db",
+    "params": {
+      "pct": 5.0,
+      "field": "DC_POWER",
+      "multiplier": -1.0,
+      "seed": "dbb"
+    },
+    "scenario": "negative_power",
+    "dry_run": false,
+    "dataset_rows": 67698,
+    "selected_rows": 3385,
+    "sample": [
+      {
+        "bronze_id": 138716,
+        "before": {
+          "AC_POWER": "656.89333333333343",
+          "DC_POWER": "670.62666666666655",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-17 13:15:00",
+          "SOURCE_KEY": "Et9kgGMDl729KT4",
+          "DAILY_YIELD": "2547.6",
+          "TOTAL_YIELD": "1852689.6"
+        },
+        "after": {
+          "AC_POWER": "656.89333333333343",
+          "DC_POWER": "-670.6266666666666",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-17 13:15:00",
+          "SOURCE_KEY": "Et9kgGMDl729KT4",
+          "DAILY_YIELD": "2547.6",
+          "TOTAL_YIELD": "1852689.6"
+        }
+      },
+      {
+        "bronze_id": 111561,
+        "before": {
+          "AC_POWER": "355.95333333333332",
+          "DC_POWER": "362.70000000000005",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-04 16:30:00",
+          "SOURCE_KEY": "rrq4fwE8jgrTyWY",
+          "DAILY_YIELD": "6269.9333333333334",
+          "TOTAL_YIELD": "121079119.93333334"
+        },
+        "after": {
+          "AC_POWER": "355.95333333333332",
+          "DC_POWER": "-362.70000000000005",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-04 16:30:00",
+          "SOURCE_KEY": "rrq4fwE8jgrTyWY",
+          "DAILY_YIELD": "6269.9333333333334",
+          "TOTAL_YIELD": "121079119.93333334"
+        }
+      },
+      {
+        "bronze_id": 130753,
+        "before": {
+          "AC_POWER": "1.7666666666666666",
+          "DC_POWER": "1.833333333333333",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-13 18:45:00",
+          "SOURCE_KEY": "IQ2d7wF4YD8zU1Q",
+          "DAILY_YIELD": "3023",
+          "TOTAL_YIELD": "20161391"
+        },
+        "after": {
+          "AC_POWER": "1.7666666666666666",
+          "DC_POWER": "-1.833333333333333",
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-13 18:45:00",
+          "SOURCE_KEY": "IQ2d7wF4YD8zU1Q",
+          "DAILY_YIELD": "3023",
+          "TOTAL_YIELD": "20161391"
+        }
+      }
+    ],
+    "fault_id": 6,
+    "affected_rows": 3385,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-out-of-range-24f074a75d",
+      "dq_status": "anomalies",
+      "engine_ok": true,
+      "anomalies": 1,
+      "verdict": "DETECTED",
+      "expected_count": 1,
+      "found_count": 1,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant2_generation",
+            "check": "range",
+            "column": "DC_POWER",
+            "severity": "medium"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant2_generation",
+            "check": "range",
+            "column": "DC_POWER",
+            "severity": "medium",
+            "expected": "{'min': 0}",
+            "actual": "3385 rows out of range",
+            "message": "Out-of-range values in DC_POWER",
+            "anomaly_id": 12
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 1
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-out-of-range-24f074a75d",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 1,
+        "incidents_created": 1,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          7
+        ],
+        "notifications_enqueued": 1,
+        "notification_ids": [
+          13
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 7,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant2_generation",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant2_generation",
+          "impacted_datasets": [
+            "silver.plant2_generation",
+            "silver.rejected_plant2_generation",
+            "gold.daily_generation",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant2_generation: range (DC_POWER)",
+          "severity": "medium",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant2_generation"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant2_generation",
+      "observed_roots": [
+        "bronze.plant2_generation"
+      ],
+      "verdict": "CORRECT"
+    },
+    "reset": {
+      "fault_key": "fault-out-of-range-24f074a75d",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 3385,
+      "rows_still_pending": 0,
+      "notes": {
+        "restored": 3385
+      }
+    },
+    "recovery": {
+      "run_id": "fault-out-of-range-24f074a75d-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 7,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:03:27.464559+00:00",
+  "duration_seconds": 9.2
+}

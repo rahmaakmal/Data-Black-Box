@@ -1,0 +1,47 @@
+﻿table,position,column,postgresql_type,nullable
+gold.daily_generation,1,plant_id,text,YES
+gold.daily_generation,2,event_date,date,YES
+gold.daily_generation,3,total_daily_yield,double precision,YES
+gold.daily_generation,4,sum_inverter_avg_ac_power,double precision,YES
+gold.daily_generation,5,sum_inverter_avg_dc_power,double precision,YES
+gold.daily_generation,6,inverter_count,bigint,NO
+gold.daily_plant_performance,1,plant_id,text,YES
+gold.daily_plant_performance,2,event_date,date,YES
+gold.daily_plant_performance,3,total_daily_yield,double precision,YES
+gold.daily_plant_performance,4,avg_irradiation,double precision,YES
+gold.daily_plant_performance,5,avg_module_temperature,double precision,YES
+gold.daily_plant_performance,6,inverter_count,bigint,NO
+gold.daily_plant_performance,7,yield_per_irradiation,double precision,YES
+gold.daily_weather,1,plant_id,text,YES
+gold.daily_weather,2,event_date,date,YES
+gold.daily_weather,3,avg_ambient_temperature,double precision,YES
+gold.daily_weather,4,avg_module_temperature,double precision,YES
+gold.daily_weather,5,avg_irradiation,double precision,YES
+gold.daily_weather,6,weather_reading_count,bigint,NO
+silver.generation_clean,1,bronze_id,bigint,YES
+silver.generation_clean,2,topic,text,YES
+silver.generation_clean,3,ingested_at,timestamp without time zone,YES
+silver.generation_clean,4,plant_id,text,YES
+silver.generation_clean,5,source_key,text,YES
+silver.generation_clean,6,event_time,timestamp without time zone,YES
+silver.generation_clean,7,dc_power,double precision,YES
+silver.generation_clean,8,ac_power,double precision,YES
+silver.generation_clean,9,daily_yield,double precision,YES
+silver.generation_clean,10,total_yield,double precision,YES
+silver.generation_clean,11,updated_at,timestamp without time zone,NO
+silver.rejected_records,1,source_table,text,NO
+silver.rejected_records,2,bronze_id,bigint,YES
+silver.rejected_records,3,topic,text,YES
+silver.rejected_records,4,raw_record,text,YES
+silver.rejected_records,5,reject_reason,text,NO
+silver.rejected_records,6,rejected_at,timestamp without time zone,NO
+silver.weather_clean,1,bronze_id,bigint,YES
+silver.weather_clean,2,topic,text,YES
+silver.weather_clean,3,ingested_at,timestamp without time zone,YES
+silver.weather_clean,4,plant_id,text,YES
+silver.weather_clean,5,source_key,text,YES
+silver.weather_clean,6,event_time,timestamp without time zone,YES
+silver.weather_clean,7,ambient_temperature,double precision,YES
+silver.weather_clean,8,module_temperature,double precision,YES
+silver.weather_clean,9,irradiation,double precision,YES
+silver.weather_clean,10,updated_at,timestamp without time zone,NO

@@ -1,0 +1,46 @@
+{
+  "fault_key": "fault-null-injection-c89d646ffc",
+  "scenario": "sensor_nulls",
+  "dataset": "bronze.plant2_weather",
+  "affected_rows": 489,
+  "detection": "DETECTED",
+  "found": 1,
+  "expected": 1,
+  "anomalies": 1,
+  "missing": [],
+  "outside_blast_radius": 0,
+  "incident_ids": [
+    27
+  ],
+  "root_cause": "CORRECT",
+  "incidents": [
+    {
+      "incident_id": 27,
+      "rca_status": "completed",
+      "rca_incident_dataset": "bronze.plant2_weather",
+      "rca_candidates": [],
+      "impact_root_dataset": "bronze.plant2_weather",
+      "impacted_datasets": [
+        "silver.plant2_weather",
+        "silver.rejected_plant2_weather",
+        "gold.daily_weather",
+        "gold.daily_plant_performance"
+      ],
+      "title": "bronze.plant2_weather: null_rate (AMBIENT_TEMPERATURE)",
+      "severity": "high",
+      "evidence_score": null,
+      "root_dataset": "bronze.plant2_weather"
+    }
+  ],
+  "recovery": "RECOVERED",
+  "recovery_run_id": "fault-null-injection-c89d646ffc-recovery",
+  "remaining_anomalies": [],
+  "resolved": [
+    {
+      "incident_id": 27,
+      "status": "resolved"
+    }
+  ],
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:44:16.944217+00:00"
+}

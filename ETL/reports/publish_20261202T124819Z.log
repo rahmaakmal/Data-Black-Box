@@ -1,0 +1,95 @@
+26/12/02 12:48:22 INFO SparkContext: Running Spark version 3.5.7
+26/12/02 12:48:22 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 12:48:22 INFO SparkContext: Java version 11.0.27
+26/12/02 12:48:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/02 12:48:22 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/02 12:48:22 INFO ResourceUtils: ==============================================================
+26/12/02 12:48:22 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/02 12:48:22 INFO ResourceUtils: ==============================================================
+26/12/02 12:48:22 INFO SparkContext: Submitted application: SolarSilverGoldETL
+26/12/02 12:48:22 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 12:48:22 INFO ResourceProfile: Limiting resource is cpu
+26/12/02 12:48:22 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 12:48:22 INFO SecurityManager: Changing view acls to: spark
+26/12/02 12:48:22 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 12:48:22 INFO SecurityManager: Changing view acls groups to: 
+26/12/02 12:48:22 INFO SecurityManager: Changing modify acls groups to: 
+26/12/02 12:48:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/02 12:48:22 INFO Utils: Successfully started service 'sparkDriver' on port 37501.
+26/12/02 12:48:22 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 12:48:22 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 12:48:22 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/02 12:48:22 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/02 12:48:22 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 12:48:22 INFO DiskBlockManager: Created local directory at /tmp/spark-local/blockmgr-511d8415-6651-482f-ba14-6608c535f4a2
+26/12/02 12:48:22 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/02 12:48:22 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 12:48:22 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/02 12:48:22 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/02 12:48:22 INFO Executor: Starting executor ID driver on host 624eaf2a7876
+26/12/02 12:48:22 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 12:48:22 INFO Executor: Java version 11.0.27
+26/12/02 12:48:22 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): 'file:/tmp/postgresql-42.7.14.jar,file:/opt/spark/work-dir/postgresql-42.7.14.jar'
+26/12/02 12:48:22 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@da7e5fb for default.
+26/12/02 12:48:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41451.
+26/12/02 12:48:22 INFO NettyBlockTransferService: Server created on 624eaf2a7876:41451
+26/12/02 12:48:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 12:48:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 624eaf2a7876, 41451, None)
+26/12/02 12:48:22 INFO BlockManagerMasterEndpoint: Registering block manager 624eaf2a7876:41451 with 434.4 MiB RAM, BlockManagerId(driver, 624eaf2a7876, 41451, None)
+26/12/02 12:48:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 624eaf2a7876, 41451, None)
+26/12/02 12:48:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 624eaf2a7876, 41451, None)
+26/12/02 12:48:23 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/02 12:48:23 INFO SharedState: Warehouse path is 'file:/opt/spark/work-dir/spark-warehouse'.
+26/12/02 12:48:23 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/02 12:48:23 INFO SparkUI: Stopped Spark web UI at http://624eaf2a7876:4040
+26/12/02 12:48:23 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/02 12:48:23 INFO MemoryStore: MemoryStore cleared
+26/12/02 12:48:23 INFO BlockManager: BlockManager stopped
+26/12/02 12:48:23 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/02 12:48:23 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/02 12:48:23 INFO SparkContext: Successfully stopped SparkContext
+Traceback (most recent call last):
+  File "/app/silver_gold_etl_solar.py", line 643, in <module>
+    run_etl(args.execution_date, args.write, args.report_path)
+  File "/app/silver_gold_etl_solar.py", line 506, in run_etl
+    bronze = spark.read.jdbc(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 946, in jdbc
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o29.jdbc.
+: java.lang.ClassNotFoundException: org.postgresql.Driver
+	at java.base/java.net.URLClassLoader.findClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at org.apache.spark.sql.execution.datasources.jdbc.DriverRegistry$.register(DriverRegistry.scala:46)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCOptions.$anonfun$driverClass$1(JDBCOptions.scala:103)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCOptions.$anonfun$driverClass$1$adapted(JDBCOptions.scala:103)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCOptions.<init>(JDBCOptions.scala:103)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCOptions.<init>(JDBCOptions.scala:41)
+	at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:34)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:346)
+	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:229)
+	at org.apache.spark.sql.DataFrameReader.$anonfun$load$2(DataFrameReader.scala:211)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:211)
+	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:172)
+	at org.apache.spark.sql.DataFrameReader.jdbc(DataFrameReader.scala:249)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+26/12/02 12:48:24 INFO ShutdownHookManager: Shutdown hook called
+26/12/02 12:48:24 INFO ShutdownHookManager: Deleting directory /tmp/spark-13adf649-5214-4e53-947f-a9e6c317e6fe
+26/12/02 12:48:24 INFO ShutdownHookManager: Deleting directory /tmp/spark-local/spark-e2983172-70e3-4b33-93c9-384ae18f4330
+26/12/02 12:48:24 INFO ShutdownHookManager: Deleting directory /tmp/spark-local/spark-e2983172-70e3-4b33-93c9-384ae18f4330/pyspark-a6c9302c-0faa-43ba-9449-f9401af42bda

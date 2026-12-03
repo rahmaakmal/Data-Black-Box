@@ -1,0 +1,119 @@
+{
+  "scenario": "inverter_outage",
+  "title": "One inverter goes offline - ETL refuses to publish",
+  "story": "Inverter 1BY6WEcLGh8j5v7 of Plant 1 disappears completely (all its rows). Bronze only loses ~4.5% of rows, which is inside the 20% row-count tolerance, so no Bronze rule fires (a documented detection gap). The ETL's 22-inverter gate then refuses to publish Silver/Gold - the 'ETL failed' part of the project story.\n",
+  "started_at": "2026-12-02T21:35:49.175380+00:00",
+  "fault": {
+    "fault_key": "fault-volume-drop-dea49d3d69",
+    "fault_type": "volume_drop",
+    "dataset": "bronze.plant1_generation",
+    "topic": "solar-plant-1-generation",
+    "mode": "db",
+    "params": {
+      "pct": 100.0,
+      "source_key": "1BY6WEcLGh8j5v7",
+      "seed": "dbb"
+    },
+    "scenario": "inverter_outage",
+    "dry_run": false,
+    "dataset_rows": 3154,
+    "selected_rows": 3154,
+    "sample": [
+      {
+        "bronze_id": 3295,
+        "before": {
+          "AC_POWER": "148.0285714",
+          "DC_POWER": "1515.714286",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "16-05-2020 17:15",
+          "SOURCE_KEY": "1BY6WEcLGh8j5v7",
+          "DAILY_YIELD": "6217",
+          "TOTAL_YIELD": "6271530"
+        },
+        "after": null
+      },
+      {
+        "bronze_id": 13979,
+        "before": {
+          "AC_POWER": "647.1875",
+          "DC_POWER": "6607.125",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "22-05-2020 09:30",
+          "SOURCE_KEY": "1BY6WEcLGh8j5v7",
+          "DAILY_YIELD": "1104",
+          "TOTAL_YIELD": "6306693"
+        },
+        "after": null
+      },
+      {
+        "bronze_id": 3141,
+        "before": {
+          "AC_POWER": "463.8285714",
+          "DC_POWER": "4726.571429",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "16-05-2020 15:30",
+          "SOURCE_KEY": "1BY6WEcLGh8j5v7",
+          "DAILY_YIELD": "5757.571429",
+          "TOTAL_YIELD": "6271070.571"
+        },
+        "after": null
+      }
+    ],
+    "fault_id": 16,
+    "affected_rows": 3154,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-volume-drop-dea49d3d69",
+      "dq_status": "clean",
+      "engine_ok": true,
+      "anomalies": 0,
+      "verdict": "NO_EXPECTATION",
+      "expected_count": 0,
+      "found_count": 0,
+      "recall": null,
+      "found": [],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 0
+    },
+    "after_etl": {
+      "etl": {
+        "command": "/home/claude/harness/run_etl.sh",
+        "exit_code": 1,
+        "published": false,
+        "refused_by_quality_gate": true,
+        "log_tail": "[Stage 186:>                                                        (0 + 1) / 1]\n\n                                                                                \n\n[Stage 205:>                                                        (0 + 1) / 1]\n\n                                                                                \n\n[Stage 215:>                                                        (0 + 1) / 1]\n\n                                                                                \nERROR: QA FAIL: 34 unexpected plant-day inverter-count deviations; 8 of 8 documented exceptions matched.\n    raise ValueError(\nValueError: Critical QA checks failed or a date cutoff was used; refusing --write. Review the JSON QA report before retrying.\netl_exit=1"
+      },
+      "etl_expectation": "refuses_to_publish",
+      "etl_behaviour_as_expected": true
+    },
+    "reset": {
+      "fault_key": "fault-volume-drop-dea49d3d69",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 3154,
+      "rows_still_pending": 0,
+      "notes": {
+        "re-inserted with original id": 3154
+      }
+    },
+    "recovery": {
+      "run_id": "fault-volume-drop-dea49d3d69-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    }
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:37:29.613560+00:00",
+  "duration_seconds": 100.4
+}

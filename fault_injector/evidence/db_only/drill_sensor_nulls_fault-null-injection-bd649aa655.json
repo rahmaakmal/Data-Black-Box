@@ -1,0 +1,197 @@
+{
+  "scenario": "sensor_nulls",
+  "title": "Weather sensor sends NULL temperatures",
+  "story": "The Plant 2 weather station stops reporting AMBIENT_TEMPERATURE for 15% of readings. Bronze null-rate check fails and the ETL quarantines the rows.\n",
+  "started_at": "2026-12-02T21:02:53.862783+00:00",
+  "fault": {
+    "fault_key": "fault-null-injection-bd649aa655",
+    "fault_type": "null_injection",
+    "dataset": "bronze.plant2_weather",
+    "topic": "solar-plant-2-weather",
+    "mode": "db",
+    "params": {
+      "pct": 15.0,
+      "field": "AMBIENT_TEMPERATURE",
+      "seed": "dbb"
+    },
+    "scenario": "sensor_nulls",
+    "dry_run": false,
+    "dataset_rows": 3259,
+    "selected_rows": 489,
+    "sample": [
+      {
+        "bronze_id": 140958,
+        "before": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-05-28 13:15:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0.86619597310344842",
+          "MODULE_TEMPERATURE": "56.94153217241378",
+          "AMBIENT_TEMPERATURE": "35.441796655172418"
+        },
+        "after": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-05-28 13:15:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0.86619597310344842",
+          "MODULE_TEMPERATURE": "56.94153217241378",
+          "AMBIENT_TEMPERATURE": null
+        }
+      },
+      {
+        "bronze_id": 142614,
+        "before": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-14 20:00:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0",
+          "MODULE_TEMPERATURE": "25.719854862068964",
+          "AMBIENT_TEMPERATURE": "26.086180827586208"
+        },
+        "after": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-14 20:00:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0",
+          "MODULE_TEMPERATURE": "25.719854862068964",
+          "AMBIENT_TEMPERATURE": null
+        }
+      },
+      {
+        "bronze_id": 141496,
+        "before": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-03 04:15:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0",
+          "MODULE_TEMPERATURE": "23.233272366666668",
+          "AMBIENT_TEMPERATURE": "23.859061433333331"
+        },
+        "after": {
+          "PLANT_ID": "4136001",
+          "DATE_TIME": "2020-06-03 04:15:00",
+          "SOURCE_KEY": "iq8k7ZNt4Mwm3w0",
+          "IRRADIATION": "0",
+          "MODULE_TEMPERATURE": "23.233272366666668",
+          "AMBIENT_TEMPERATURE": null
+        }
+      }
+    ],
+    "fault_id": 3,
+    "affected_rows": 489,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-null-injection-bd649aa655",
+      "dq_status": "failed",
+      "engine_ok": true,
+      "anomalies": 1,
+      "verdict": "DETECTED",
+      "expected_count": 1,
+      "found_count": 1,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant2_weather",
+            "check": "null_rate",
+            "column": "AMBIENT_TEMPERATURE",
+            "severity": "high"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant2_weather",
+            "check": "null_rate",
+            "column": "AMBIENT_TEMPERATURE",
+            "severity": "high",
+            "expected": "<= 0.05",
+            "actual": "0.150",
+            "message": "Null rate high in AMBIENT_TEMPERATURE",
+            "anomaly_id": 8
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 1
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-null-injection-bd649aa655",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 1,
+        "incidents_created": 1,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          3
+        ],
+        "notifications_enqueued": 1,
+        "notification_ids": [
+          5
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 3,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant2_weather",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant2_weather",
+          "impacted_datasets": [
+            "silver.plant2_weather",
+            "silver.rejected_plant2_weather",
+            "gold.daily_weather",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant2_weather: null_rate (AMBIENT_TEMPERATURE)",
+          "severity": "high",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant2_weather"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant2_weather",
+      "observed_roots": [
+        "bronze.plant2_weather"
+      ],
+      "verdict": "CORRECT"
+    },
+    "reset": {
+      "fault_key": "fault-null-injection-bd649aa655",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 489,
+      "rows_still_pending": 0,
+      "notes": {
+        "restored": 489
+      }
+    },
+    "recovery": {
+      "run_id": "fault-null-injection-bd649aa655-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 3,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:03:02.077458+00:00",
+  "duration_seconds": 8.2
+}

@@ -1,0 +1,56 @@
+{
+  "fault_key": "fault-out-of-range-7348a28971",
+  "scenario": "irradiation_calibration",
+  "dataset": "bronze.plant1_weather",
+  "affected_rows": 160,
+  "detection": "DETECTED",
+  "found": 2,
+  "expected": 2,
+  "anomalies": 2,
+  "missing": [],
+  "outside_blast_radius": 0,
+  "incident_ids": [
+    28,
+    29
+  ],
+  "root_cause": "CORRECT",
+  "incidents": [
+    {
+      "incident_id": 28,
+      "rca_status": "completed",
+      "rca_incident_dataset": "bronze.plant1_weather",
+      "rca_candidates": [],
+      "impact_root_dataset": "bronze.plant1_weather",
+      "impacted_datasets": [
+        "silver.plant1_weather",
+        "silver.rejected_plant1_weather",
+        "gold.daily_weather",
+        "gold.daily_plant_performance"
+      ],
+      "title": "bronze.plant1_weather: distribution_drift (IRRADIATION)",
+      "severity": "medium",
+      "evidence_score": null,
+      "root_dataset": "bronze.plant1_weather"
+    },
+    {
+      "incident_id": 29,
+      "rca_status": "completed",
+      "rca_incident_dataset": "bronze.plant1_weather",
+      "rca_candidates": [],
+      "impact_root_dataset": "bronze.plant1_weather",
+      "impacted_datasets": [
+        "silver.plant1_weather",
+        "silver.rejected_plant1_weather",
+        "gold.daily_weather",
+        "gold.daily_plant_performance"
+      ],
+      "title": "bronze.plant1_weather: range (IRRADIATION)",
+      "severity": "medium",
+      "evidence_score": null,
+      "root_dataset": "bronze.plant1_weather"
+    }
+  ],
+  "recovery": "SKIPPED_FAULT_KEPT",
+  "verdict": "KEPT_ACTIVE",
+  "finished_at": "2026-12-02T21:44:36.363886+00:00"
+}

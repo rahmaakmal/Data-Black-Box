@@ -1,0 +1,30 @@
+# Data Black Box - Grafana datasource (owner: Menna)
+# Values come from the container environment (see grafana/.env.example).
+# Grafana expands $VAR / ${VAR} in provisioning files at start-up.
+apiVersion: 1
+
+deleteDatasources:
+  - name: DataBlackBox-Postgres
+    orgId: 1
+
+datasources:
+  - name: DataBlackBox-Postgres
+    uid: dbb-postgres
+    type: grafana-postgresql-datasource
+    access: proxy
+    orgId: 1
+    url: ${DBB_PG_HOST}:${DBB_PG_PORT}
+    user: ${GRAFANA_PG_USER}
+    database: ${DBB_PG_DB}
+    isDefault: true
+    editable: false
+    jsonData:
+      database: ${DBB_PG_DB}
+      sslmode: ${DBB_PG_SSLMODE}
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+    secureJsonData:
+      password: ${GRAFANA_PG_PASSWORD}

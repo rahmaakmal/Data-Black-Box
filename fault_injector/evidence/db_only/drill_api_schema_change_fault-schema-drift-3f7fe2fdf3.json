@@ -1,0 +1,244 @@
+{
+  "scenario": "api_schema_change",
+  "title": "API changed the data shape (DC_POWER renamed)",
+  "story": "The inverter API of Plant 1 starts sending DC_POWER as DC_POWER_KW for 10% of messages. Bronze schema check sees an unknown field, DC_POWER becomes NULL, the ETL quarantines those rows and Silver/Gold are built on less data.\n",
+  "started_at": "2026-12-02T21:02:41.440678+00:00",
+  "fault": {
+    "fault_key": "fault-schema-drift-3f7fe2fdf3",
+    "fault_type": "schema_drift",
+    "dataset": "bronze.plant1_generation",
+    "topic": "solar-plant-1-generation",
+    "mode": "db",
+    "params": {
+      "pct": 10.0,
+      "field": "DC_POWER",
+      "new_field": "DC_POWER_KW",
+      "seed": "dbb"
+    },
+    "scenario": "api_schema_change",
+    "dry_run": false,
+    "dataset_rows": 68778,
+    "selected_rows": 6878,
+    "sample": [
+      {
+        "bronze_id": 43802,
+        "before": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "06-06-2020 02:45",
+          "SOURCE_KEY": "zVJPv84UY57bAof",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7279090"
+        },
+        "after": {
+          "AC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "06-06-2020 02:45",
+          "SOURCE_KEY": "zVJPv84UY57bAof",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7279090",
+          "DC_POWER_KW": "0"
+        }
+      },
+      {
+        "bronze_id": 6227,
+        "before": {
+          "AC_POWER": "0",
+          "DC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "18-05-2020 02:30",
+          "SOURCE_KEY": "WRmjgnKYAwPKWDb",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7049104"
+        },
+        "after": {
+          "AC_POWER": "0",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "18-05-2020 02:30",
+          "SOURCE_KEY": "WRmjgnKYAwPKWDb",
+          "DAILY_YIELD": "0",
+          "TOTAL_YIELD": "7049104",
+          "DC_POWER_KW": "0"
+        }
+      },
+      {
+        "bronze_id": 49039,
+        "before": {
+          "AC_POWER": "1024.657143",
+          "DC_POWER": "10482",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "08-06-2020 15:00",
+          "SOURCE_KEY": "sjndEbLyjtCKgGv",
+          "DAILY_YIELD": "6955.285714",
+          "TOTAL_YIELD": "7199509.286"
+        },
+        "after": {
+          "AC_POWER": "1024.657143",
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "08-06-2020 15:00",
+          "SOURCE_KEY": "sjndEbLyjtCKgGv",
+          "DAILY_YIELD": "6955.285714",
+          "TOTAL_YIELD": "7199509.286",
+          "DC_POWER_KW": "10482"
+        }
+      }
+    ],
+    "fault_id": 2,
+    "affected_rows": 6878,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-schema-drift-3f7fe2fdf3",
+      "dq_status": "failed",
+      "engine_ok": true,
+      "anomalies": 2,
+      "verdict": "DETECTED",
+      "expected_count": 2,
+      "found_count": 2,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant1_generation",
+            "check": "schema",
+            "severity": "critical"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_generation",
+            "check": "schema",
+            "column": null,
+            "severity": "critical",
+            "expected": "['AC_POWER', 'DAILY_YIELD', 'DATE_TIME', 'DC_POWER', 'PLANT_ID', 'SOURCE_KEY', 'TOTAL_YIELD']",
+            "actual": "['AC_POWER', 'DAILY_YIELD', 'DATE_TIME', 'DC_POWER', 'DC_POWER_KW', 'PLANT_ID', 'SOURCE_KEY', 'TOTAL_YIELD']",
+            "message": "Schema drift. missing=[] extra=['DC_POWER_KW']",
+            "anomaly_id": 6
+          }
+        },
+        {
+          "expected": {
+            "dataset": "bronze.plant1_generation",
+            "check": "null_rate",
+            "column": "DC_POWER",
+            "severity": "high"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_generation",
+            "check": "null_rate",
+            "column": "DC_POWER",
+            "severity": "high",
+            "expected": "<= 0.05",
+            "actual": "0.100",
+            "message": "Null rate high in DC_POWER",
+            "anomaly_id": 7
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 2
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-schema-drift-3f7fe2fdf3",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 2,
+        "incidents_created": 2,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          1,
+          2
+        ],
+        "notifications_enqueued": 2,
+        "notification_ids": [
+          1,
+          2
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 1,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_generation",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_generation",
+          "impacted_datasets": [
+            "silver.plant1_generation",
+            "silver.rejected_plant1_generation",
+            "gold.daily_generation",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_generation: null_rate (DC_POWER)",
+          "severity": "high",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_generation"
+        },
+        {
+          "incident_id": 2,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_generation",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_generation",
+          "impacted_datasets": [
+            "silver.plant1_generation",
+            "silver.rejected_plant1_generation",
+            "gold.daily_generation",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_generation: schema",
+          "severity": "critical",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_generation"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant1_generation",
+      "observed_roots": [
+        "bronze.plant1_generation"
+      ],
+      "verdict": "CORRECT"
+    },
+    "reset": {
+      "fault_key": "fault-schema-drift-3f7fe2fdf3",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 6878,
+      "rows_still_pending": 0,
+      "notes": {
+        "restored": 6878
+      }
+    },
+    "recovery": {
+      "run_id": "fault-schema-drift-3f7fe2fdf3-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 1,
+        "status": "resolved"
+      },
+      {
+        "incident_id": 2,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:02:53.860945+00:00",
+  "duration_seconds": 12.4
+}

@@ -1,0 +1,137 @@
+{
+  "generated_at_utc": "2026-12-02T23:34:02.109540+00:00",
+  "execution_date_cutoff": null,
+  "reconciliation_includes_cutoff_exclusions": false,
+  "by_topic": [
+    {
+      "topic": "solar-plant-1-generation",
+      "bronze_rows": 68780,
+      "silver_rows": 68778,
+      "rejected_rows": 2,
+      "excluded_by_cutoff_rows": 0,
+      "balanced": true
+    },
+    {
+      "topic": "solar-plant-1-weather",
+      "bronze_rows": 3184,
+      "silver_rows": 3182,
+      "rejected_rows": 2,
+      "excluded_by_cutoff_rows": 0,
+      "balanced": true
+    },
+    {
+      "topic": "solar-plant-2-generation",
+      "bronze_rows": 67700,
+      "silver_rows": 67698,
+      "rejected_rows": 2,
+      "excluded_by_cutoff_rows": 0,
+      "balanced": true
+    },
+    {
+      "topic": "solar-plant-2-weather",
+      "bronze_rows": 3261,
+      "silver_rows": 3259,
+      "rejected_rows": 2,
+      "excluded_by_cutoff_rows": 0,
+      "balanced": true
+    }
+  ],
+  "checks": {
+    "bronze_reconciliation_passed": true,
+    "no_duplicate_silver_keys_passed": true,
+    "all_plant_days_have_22_inverters": false,
+    "inverter_count_findings_total": 8,
+    "inverter_count_findings_first_50": [
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-21",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-22",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-23",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-24",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-25",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-26",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-27",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-28",
+        "inverter_count": 18
+      }
+    ],
+    "known_expected_inverter_exceptions_total": 8,
+    "known_expected_inverter_exceptions": [
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-21",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-22",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-23",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-24",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-25",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-26",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-27",
+        "inverter_count": 18
+      },
+      {
+        "plant_id": "4136001",
+        "event_date": "2020-05-28",
+        "inverter_count": 18
+      }
+    ],
+    "known_expected_inverter_exceptions_complete": true,
+    "known_expected_inverter_exceptions_missing_or_mismatched": [],
+    "unexpected_inverter_count_findings_total": 0,
+    "unexpected_inverter_count_findings": [],
+    "inverter_count_check_passed": true,
+    "plant_days_without_weather": 0
+  },
+  "full_dataset_note": "This job validates the rows currently loaded into Bronze, but cannot independently confirm that upstream ingestion loaded the complete source dataset. Verify upstream load first."
+}

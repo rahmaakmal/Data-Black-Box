@@ -1,0 +1,429 @@
+{
+  "run_id": "manual_dbb_sparkfix_20261202T144514Z",
+  "database": "bronze_db_incident_it_20261201",
+  "etl_execution_and_publish": {
+    "run_id": "manual_dbb_sparkfix_20261202T144514Z",
+    "database": "bronze_db_incident_it_20261201",
+    "report_path": "/opt/airflow/ETL/reports/airflow_etl_c1d8686c4c9d.json",
+    "required_checks": {
+      "inverter_count_check_passed": true,
+      "bronze_reconciliation_passed": true,
+      "no_duplicate_silver_keys_passed": true,
+      "known_expected_inverter_exceptions_complete": true
+    },
+    "published_tables": {
+      "gold.daily_weather": 68,
+      "silver.weather_clean": 6441,
+      "gold.daily_generation": 68,
+      "silver.generation_clean": 136476,
+      "silver.rejected_records": 0,
+      "gold.daily_plant_performance": 68
+    },
+    "bronze_rows_after": 142917,
+    "bronze_rows_before": 142917
+  },
+  "etl_publish_report": {
+    "generated_at_utc": "2026-12-02T14:46:17.542316+00:00",
+    "execution_date_cutoff": null,
+    "reconciliation_includes_cutoff_exclusions": false,
+    "by_topic": [
+      {
+        "topic": "solar-plant-1-generation",
+        "bronze_rows": 68778,
+        "silver_rows": 68778,
+        "rejected_rows": 0,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-1-weather",
+        "bronze_rows": 3182,
+        "silver_rows": 3182,
+        "rejected_rows": 0,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-2-generation",
+        "bronze_rows": 67698,
+        "silver_rows": 67698,
+        "rejected_rows": 0,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      },
+      {
+        "topic": "solar-plant-2-weather",
+        "bronze_rows": 3259,
+        "silver_rows": 3259,
+        "rejected_rows": 0,
+        "excluded_by_cutoff_rows": 0,
+        "balanced": true
+      }
+    ],
+    "checks": {
+      "bronze_reconciliation_passed": true,
+      "no_duplicate_silver_keys_passed": true,
+      "all_plant_days_have_22_inverters": false,
+      "inverter_count_findings_total": 8,
+      "inverter_count_findings_first_50": [
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-21",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-22",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-23",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-24",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-25",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-26",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-27",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-28",
+          "inverter_count": 18
+        }
+      ],
+      "known_expected_inverter_exceptions_total": 8,
+      "known_expected_inverter_exceptions": [
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-21",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-22",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-23",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-24",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-25",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-26",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-27",
+          "inverter_count": 18
+        },
+        {
+          "plant_id": "4136001",
+          "event_date": "2020-05-28",
+          "inverter_count": 18
+        }
+      ],
+      "known_expected_inverter_exceptions_complete": true,
+      "known_expected_inverter_exceptions_missing_or_mismatched": [],
+      "unexpected_inverter_count_findings_total": 0,
+      "unexpected_inverter_count_findings": [],
+      "inverter_count_check_passed": true,
+      "plant_days_without_weather": 0
+    },
+    "full_dataset_note": "This job validates the rows currently loaded into Bronze, but cannot independently confirm that upstream ingestion loaded the complete source dataset. Verify upstream load first."
+  },
+  "data_quality_runtime_lineage": {
+    "run_id": "manual_dbb_sparkfix_20261202T144514Z",
+    "evidence_type": "data_quality_run_presence",
+    "summary": {
+      "total_edges": 14,
+      "observed": 14,
+      "partial": 0,
+      "not_observed": 0
+    },
+    "edges": [
+      {
+        "edge_id": 29,
+        "source_dataset_id": 1,
+        "source_dataset": "bronze.plant1_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:44.443638+00:00",
+        "target_dataset_id": 5,
+        "target_dataset": "silver.plant1_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:45.616867+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 33,
+        "source_dataset_id": 1,
+        "source_dataset": "bronze.plant1_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:44.443638+00:00",
+        "target_dataset_id": 9,
+        "target_dataset": "silver.rejected_plant1_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.132338+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 31,
+        "source_dataset_id": 3,
+        "source_dataset": "bronze.plant1_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:45.117937+00:00",
+        "target_dataset_id": 7,
+        "target_dataset": "silver.plant1_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.064280+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 35,
+        "source_dataset_id": 3,
+        "source_dataset": "bronze.plant1_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:45.117937+00:00",
+        "target_dataset_id": 11,
+        "target_dataset": "silver.rejected_plant1_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.154340+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 30,
+        "source_dataset_id": 2,
+        "source_dataset": "bronze.plant2_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:44.985127+00:00",
+        "target_dataset_id": 6,
+        "target_dataset": "silver.plant2_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.012072+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 34,
+        "source_dataset_id": 2,
+        "source_dataset": "bronze.plant2_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:44.985127+00:00",
+        "target_dataset_id": 10,
+        "target_dataset": "silver.rejected_plant2_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.143335+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 32,
+        "source_dataset_id": 4,
+        "source_dataset": "bronze.plant2_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:45.253437+00:00",
+        "target_dataset_id": 8,
+        "target_dataset": "silver.plant2_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.120788+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 36,
+        "source_dataset_id": 4,
+        "source_dataset": "bronze.plant2_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:45.253437+00:00",
+        "target_dataset_id": 12,
+        "target_dataset": "silver.rejected_plant2_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.166965+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 41,
+        "source_dataset_id": 13,
+        "source_dataset": "gold.daily_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:46.194246+00:00",
+        "target_dataset_id": 15,
+        "target_dataset": "gold.daily_plant_performance",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.241929+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 42,
+        "source_dataset_id": 14,
+        "source_dataset": "gold.daily_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:46.218596+00:00",
+        "target_dataset_id": 15,
+        "target_dataset": "gold.daily_plant_performance",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.241929+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 37,
+        "source_dataset_id": 5,
+        "source_dataset": "silver.plant1_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:45.616867+00:00",
+        "target_dataset_id": 13,
+        "target_dataset": "gold.daily_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.194246+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 39,
+        "source_dataset_id": 7,
+        "source_dataset": "silver.plant1_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:46.064280+00:00",
+        "target_dataset_id": 14,
+        "target_dataset": "gold.daily_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.218596+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 38,
+        "source_dataset_id": 6,
+        "source_dataset": "silver.plant2_generation",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:46.012072+00:00",
+        "target_dataset_id": 13,
+        "target_dataset": "gold.daily_generation",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.194246+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      },
+      {
+        "edge_id": 40,
+        "source_dataset_id": 8,
+        "source_dataset": "silver.plant2_weather",
+        "source_status": "clean",
+        "source_anomaly_count": 0,
+        "source_error_count": 0,
+        "source_finished_at": "2026-12-02 14:46:46.120788+00:00",
+        "target_dataset_id": 14,
+        "target_dataset": "gold.daily_weather",
+        "target_status": "clean",
+        "target_anomaly_count": 0,
+        "target_error_count": 0,
+        "target_finished_at": "2026-12-02 14:46:46.218596+00:00",
+        "evidence_status": "observed",
+        "partial_side": null
+      }
+    ],
+    "interpretation": "Evidence represents Data Quality run-record presence for both endpoints under the supplied run_id. It does not prove ETL execution or publication during that run."
+  },
+  "incident_ingestion": {
+    "run_id": "manual_dbb_sparkfix_20261202T144514Z",
+    "status": "completed",
+    "data_quality_dataset_runs": 15,
+    "processed_anomalies": 0,
+    "incidents_created": 0,
+    "existing_incidents_reused": 0,
+    "historical_events_replayed": 0,
+    "anomalies_skipped_missing_dataset": 0,
+    "incident_ids": [],
+    "notifications_enqueued": 0,
+    "notification_ids": [],
+    "database_transaction": "committed"
+  },
+  "incident_processing": [],
+  "notification_delivery_performed": false
+}

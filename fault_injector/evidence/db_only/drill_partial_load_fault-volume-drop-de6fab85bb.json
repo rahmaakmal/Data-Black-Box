@@ -1,0 +1,174 @@
+{
+  "scenario": "partial_load",
+  "title": "Partial load - 30% of weather data never arrives",
+  "story": "A network outage loses 30% of Plant 1 weather messages. Bronze row-count check fails against the learned baseline (needs 3 clean runs); after the ETL the Silver weather dataset shrinks by the same amount.\n",
+  "started_at": "2026-12-02T21:03:35.642902+00:00",
+  "fault": {
+    "fault_key": "fault-volume-drop-de6fab85bb",
+    "fault_type": "volume_drop",
+    "dataset": "bronze.plant1_weather",
+    "topic": "solar-plant-1-weather",
+    "mode": "db",
+    "params": {
+      "pct": 30.0,
+      "seed": "dbb"
+    },
+    "scenario": "partial_load",
+    "dry_run": false,
+    "dataset_rows": 3182,
+    "selected_rows": 955,
+    "sample": [
+      {
+        "bronze_id": 69358,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-21 15:15:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.35591293733333329",
+          "MODULE_TEMPERATURE": "46.442515066666672",
+          "AMBIENT_TEMPERATURE": "31.933858199999996"
+        },
+        "after": null
+      },
+      {
+        "bronze_id": 71214,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-06-10 05:15:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0",
+          "MODULE_TEMPERATURE": "19.634918133333333",
+          "AMBIENT_TEMPERATURE": "21.934802266666665"
+        },
+        "after": null
+      },
+      {
+        "bronze_id": 70185,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-30 11:45:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.62398842999999993",
+          "MODULE_TEMPERATURE": "46.695184266666665",
+          "AMBIENT_TEMPERATURE": "26.361541799999998"
+        },
+        "after": null
+      }
+    ],
+    "fault_id": 8,
+    "affected_rows": 955,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-volume-drop-de6fab85bb",
+      "dq_status": "failed",
+      "engine_ok": true,
+      "anomalies": 1,
+      "verdict": "DETECTED",
+      "expected_count": 1,
+      "found_count": 1,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant1_weather",
+            "check": "row_count",
+            "severity": "high"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_weather",
+            "check": "row_count",
+            "column": null,
+            "severity": "high",
+            "expected": "~3182",
+            "actual": "2227",
+            "message": "Row count changed 30.0% vs baseline",
+            "anomaly_id": 14
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 1
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-volume-drop-de6fab85bb",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 1,
+        "incidents_created": 1,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          9
+        ],
+        "notifications_enqueued": 1,
+        "notification_ids": [
+          17
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 9,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_weather",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_weather",
+          "impacted_datasets": [
+            "silver.plant1_weather",
+            "silver.rejected_plant1_weather",
+            "gold.daily_weather",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_weather: row_count",
+          "severity": "high",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_weather"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant1_weather",
+      "observed_roots": [
+        "bronze.plant1_weather"
+      ],
+      "verdict": "CORRECT"
+    },
+    "reset": {
+      "fault_key": "fault-volume-drop-de6fab85bb",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 955,
+      "rows_still_pending": 0,
+      "notes": {
+        "re-inserted with original id": 955
+      }
+    },
+    "recovery": {
+      "run_id": "fault-volume-drop-de6fab85bb-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 9,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:03:43.388999+00:00",
+  "duration_seconds": 7.7
+}

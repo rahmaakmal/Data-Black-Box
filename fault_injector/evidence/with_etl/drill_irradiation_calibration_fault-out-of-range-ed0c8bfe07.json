@@ -1,0 +1,429 @@
+{
+  "scenario": "irradiation_calibration",
+  "title": "Irradiation sensor calibration error (x10) - silent dashboard corruption",
+  "story": "The Plant 1 irradiation sensor multiplies 5% of daytime readings by 10. Values are positive, so the ETL does NOT reject them: they flow into Silver and inflate Gold avg_irradiation, making yield_per_irradiation on the dashboard wrong. Range and drift checks must catch it at Bronze and again at Silver.\n",
+  "started_at": "2026-12-02T21:17:37.161152+00:00",
+  "fault": {
+    "fault_key": "fault-out-of-range-ed0c8bfe07",
+    "fault_type": "out_of_range",
+    "dataset": "bronze.plant1_weather",
+    "topic": "solar-plant-1-weather",
+    "mode": "db",
+    "params": {
+      "pct": 5.0,
+      "field": "IRRADIATION",
+      "multiplier": 10.0,
+      "seed": "dbb"
+    },
+    "scenario": "irradiation_calibration",
+    "dry_run": false,
+    "dataset_rows": 3182,
+    "selected_rows": 160,
+    "sample": [
+      {
+        "bronze_id": 69358,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-21 15:15:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.35591293733333329",
+          "MODULE_TEMPERATURE": "46.442515066666672",
+          "AMBIENT_TEMPERATURE": "31.933858199999996"
+        },
+        "after": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-21 15:15:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "3.5591293733333327",
+          "MODULE_TEMPERATURE": "46.442515066666672",
+          "AMBIENT_TEMPERATURE": "31.933858199999996"
+        }
+      },
+      {
+        "bronze_id": 70185,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-30 11:45:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.62398842999999993",
+          "MODULE_TEMPERATURE": "46.695184266666665",
+          "AMBIENT_TEMPERATURE": "26.361541799999998"
+        },
+        "after": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-30 11:45:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "6.239884299999999",
+          "MODULE_TEMPERATURE": "46.695184266666665",
+          "AMBIENT_TEMPERATURE": "26.361541799999998"
+        }
+      },
+      {
+        "bronze_id": 69271,
+        "before": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-20 06:30:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.05103810273333334",
+          "MODULE_TEMPERATURE": "20.094380866666672",
+          "AMBIENT_TEMPERATURE": "21.996521066666666"
+        },
+        "after": {
+          "PLANT_ID": "4135001",
+          "DATE_TIME": "2020-05-20 06:30:00",
+          "SOURCE_KEY": "HmiyD2TTLFNqkNe",
+          "IRRADIATION": "0.5103810273333333",
+          "MODULE_TEMPERATURE": "20.094380866666672",
+          "AMBIENT_TEMPERATURE": "21.996521066666666"
+        }
+      }
+    ],
+    "fault_id": 12,
+    "affected_rows": 160,
+    "status": "active"
+  },
+  "steps": {
+    "preflight": {
+      "active_faults": 0,
+      "clean_baseline_runs": 3,
+      "baseline_ready": true,
+      "note": null
+    },
+    "detect": {
+      "run_id": "fault-out-of-range-ed0c8bfe07",
+      "dq_status": "anomalies",
+      "engine_ok": true,
+      "anomalies": 2,
+      "verdict": "DETECTED",
+      "expected_count": 2,
+      "found_count": 2,
+      "recall": 1.0,
+      "found": [
+        {
+          "expected": {
+            "dataset": "bronze.plant1_weather",
+            "check": "range",
+            "column": "IRRADIATION",
+            "severity": "medium"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_weather",
+            "check": "range",
+            "column": "IRRADIATION",
+            "severity": "medium",
+            "expected": "{'min': 0, 'max': 1.5}",
+            "actual": "115 rows out of range",
+            "message": "Out-of-range values in IRRADIATION",
+            "anomaly_id": 26
+          }
+        },
+        {
+          "expected": {
+            "dataset": "bronze.plant1_weather",
+            "check": "distribution_drift",
+            "column": "IRRADIATION"
+          },
+          "anomaly": {
+            "dataset": "bronze.plant1_weather",
+            "check": "distribution_drift",
+            "column": "IRRADIATION",
+            "severity": "medium",
+            "expected": "0.228±0.000",
+            "actual": "0.410",
+            "message": "avg of IRRADIATION drifted from baseline",
+            "anomaly_id": 27
+          }
+        }
+      ],
+      "missing": [],
+      "additional_anomalies": [],
+      "outside_blast_radius": [],
+      "anomaly_total": 2
+    },
+    "incidents": {
+      "ingestion": {
+        "run_id": "fault-out-of-range-ed0c8bfe07",
+        "status": "completed",
+        "data_quality_dataset_runs": 15,
+        "processed_anomalies": 2,
+        "incidents_created": 2,
+        "existing_incidents_reused": 0,
+        "historical_events_replayed": 0,
+        "anomalies_skipped_missing_dataset": 0,
+        "incident_ids": [
+          17,
+          18
+        ],
+        "notifications_enqueued": 2,
+        "notification_ids": [
+          33,
+          34
+        ],
+        "database_transaction": "committed"
+      },
+      "incidents": [
+        {
+          "incident_id": 17,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_weather",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_weather",
+          "impacted_datasets": [
+            "silver.plant1_weather",
+            "silver.rejected_plant1_weather",
+            "gold.daily_weather",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_weather: distribution_drift (IRRADIATION)",
+          "severity": "medium",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_weather"
+        },
+        {
+          "incident_id": 18,
+          "rca_status": "completed",
+          "rca_incident_dataset": "bronze.plant1_weather",
+          "rca_candidates": [],
+          "impact_root_dataset": "bronze.plant1_weather",
+          "impacted_datasets": [
+            "silver.plant1_weather",
+            "silver.rejected_plant1_weather",
+            "gold.daily_weather",
+            "gold.daily_plant_performance"
+          ],
+          "title": "bronze.plant1_weather: range (IRRADIATION)",
+          "severity": "medium",
+          "evidence_score": null,
+          "root_dataset": "bronze.plant1_weather"
+        }
+      ]
+    },
+    "root_cause": {
+      "expected_root": "bronze.plant1_weather",
+      "observed_roots": [
+        "bronze.plant1_weather"
+      ],
+      "verdict": "CORRECT"
+    },
+    "after_etl": {
+      "etl": {
+        "command": "/home/claude/harness/run_etl.sh",
+        "exit_code": 0,
+        "published": true,
+        "refused_by_quality_gate": false,
+        "log_tail": "QA topic=solar-plant-1-generation | Bronze=68778 Silver=68778 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-1-weather | Bronze=3182 Silver=3182 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-generation | Bronze=67698 Silver=67698 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-weather | Bronze=3259 Silver=3259 Rejected=0 Cutoff-excluded=0 | PASS\nAtomic publish completed successfully\netl_exit=0"
+      },
+      "etl_expectation": "publishes",
+      "etl_behaviour_as_expected": true,
+      "dq": {
+        "run_id": "fault-out-of-range-ed0c8bfe07-etl",
+        "dq_status": "anomalies",
+        "verdict": "DETECTED",
+        "expected_count": 1,
+        "found_count": 1,
+        "recall": 1.0,
+        "found": [
+          {
+            "expected": {
+              "dataset": "silver.plant1_weather",
+              "check": "range",
+              "column": "irradiation",
+              "severity": "medium"
+            },
+            "anomaly": {
+              "dataset": "silver.plant1_weather",
+              "check": "range",
+              "column": "irradiation",
+              "severity": "medium",
+              "expected": "{'min': 0, 'max': 1.5}",
+              "actual": "115 rows out of range",
+              "message": "Out-of-range values in irradiation",
+              "anomaly_id": 30
+            }
+          }
+        ],
+        "missing": [],
+        "additional_anomalies": [
+          {
+            "dataset": "bronze.plant1_weather",
+            "check": "range",
+            "column": "IRRADIATION",
+            "severity": "medium",
+            "expected": "{'min': 0, 'max': 1.5}",
+            "actual": "115 rows out of range",
+            "message": "Out-of-range values in IRRADIATION",
+            "anomaly_id": 28
+          },
+          {
+            "dataset": "bronze.plant1_weather",
+            "check": "distribution_drift",
+            "column": "IRRADIATION",
+            "severity": "medium",
+            "expected": "0.228±0.000",
+            "actual": "0.410",
+            "message": "avg of IRRADIATION drifted from baseline",
+            "anomaly_id": 29
+          },
+          {
+            "dataset": "silver.plant1_weather",
+            "check": "distribution_drift",
+            "column": "irradiation",
+            "severity": "medium",
+            "expected": "0.228±0.000",
+            "actual": "0.410",
+            "message": "avg of irradiation drifted from baseline",
+            "anomaly_id": 31
+          }
+        ],
+        "outside_blast_radius": [],
+        "anomaly_total": 4
+      },
+      "incidents": {
+        "ingestion": {
+          "run_id": "fault-out-of-range-ed0c8bfe07-etl",
+          "status": "completed",
+          "data_quality_dataset_runs": 15,
+          "processed_anomalies": 4,
+          "incidents_created": 2,
+          "existing_incidents_reused": 2,
+          "historical_events_replayed": 0,
+          "anomalies_skipped_missing_dataset": 0,
+          "incident_ids": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "notifications_enqueued": 2,
+          "notification_ids": [
+            35,
+            36
+          ],
+          "database_transaction": "committed"
+        },
+        "incidents": [
+          {
+            "incident_id": 17,
+            "rca_status": "completed",
+            "rca_incident_dataset": "bronze.plant1_weather",
+            "rca_candidates": [],
+            "impact_root_dataset": "bronze.plant1_weather",
+            "impacted_datasets": [
+              "silver.plant1_weather",
+              "silver.rejected_plant1_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "title": "bronze.plant1_weather: distribution_drift (IRRADIATION)",
+            "severity": "medium",
+            "evidence_score": null,
+            "root_dataset": "bronze.plant1_weather"
+          },
+          {
+            "incident_id": 18,
+            "rca_status": "completed",
+            "rca_incident_dataset": "bronze.plant1_weather",
+            "rca_candidates": [],
+            "impact_root_dataset": "bronze.plant1_weather",
+            "impacted_datasets": [
+              "silver.plant1_weather",
+              "silver.rejected_plant1_weather",
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "title": "bronze.plant1_weather: range (IRRADIATION)",
+            "severity": "medium",
+            "evidence_score": null,
+            "root_dataset": "bronze.plant1_weather"
+          },
+          {
+            "incident_id": 19,
+            "rca_status": "completed",
+            "rca_incident_dataset": "silver.plant1_weather",
+            "rca_candidates": [
+              {
+                "dataset": "bronze.plant1_weather",
+                "score": 90,
+                "rank": 1
+              }
+            ],
+            "impact_root_dataset": "silver.plant1_weather",
+            "impacted_datasets": [
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "title": "silver.plant1_weather: distribution_drift (irradiation)",
+            "severity": "medium",
+            "evidence_score": null,
+            "root_dataset": "silver.plant1_weather"
+          },
+          {
+            "incident_id": 20,
+            "rca_status": "completed",
+            "rca_incident_dataset": "silver.plant1_weather",
+            "rca_candidates": [
+              {
+                "dataset": "bronze.plant1_weather",
+                "score": 90,
+                "rank": 1
+              }
+            ],
+            "impact_root_dataset": "silver.plant1_weather",
+            "impacted_datasets": [
+              "gold.daily_weather",
+              "gold.daily_plant_performance"
+            ],
+            "title": "silver.plant1_weather: range (irradiation)",
+            "severity": "medium",
+            "evidence_score": null,
+            "root_dataset": "silver.plant1_weather"
+          }
+        ]
+      }
+    },
+    "reset": {
+      "fault_key": "fault-out-of-range-ed0c8bfe07",
+      "previous_status": "active",
+      "status": "reset",
+      "rows_restored_now": 160,
+      "rows_still_pending": 0,
+      "notes": {
+        "restored": 160
+      }
+    },
+    "restore_etl": {
+      "command": "/home/claude/harness/run_etl.sh",
+      "exit_code": 0,
+      "published": true,
+      "refused_by_quality_gate": false,
+      "log_tail": "QA topic=solar-plant-1-generation | Bronze=68778 Silver=68778 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-1-weather | Bronze=3182 Silver=3182 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-generation | Bronze=67698 Silver=67698 Rejected=0 Cutoff-excluded=0 | PASS\nQA topic=solar-plant-2-weather | Bronze=3259 Silver=3259 Rejected=0 Cutoff-excluded=0 | PASS\nAtomic publish completed successfully\netl_exit=0"
+    },
+    "recovery": {
+      "run_id": "fault-out-of-range-ed0c8bfe07-recovery",
+      "dq_status": "clean",
+      "anomalies_in_blast_radius": [],
+      "verdict": "RECOVERED"
+    },
+    "resolve_incidents": [
+      {
+        "incident_id": 17,
+        "status": "resolved"
+      },
+      {
+        "incident_id": 18,
+        "status": "resolved"
+      },
+      {
+        "incident_id": 19,
+        "status": "resolved"
+      },
+      {
+        "incident_id": 20,
+        "status": "resolved"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "finished_at": "2026-12-02T21:22:10.424197+00:00",
+  "duration_seconds": 273.3
+}

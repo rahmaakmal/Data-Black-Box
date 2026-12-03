@@ -1,0 +1,114 @@
+26/12/02 12:41:04 INFO SparkContext: Running Spark version 3.5.7
+26/12/02 12:41:04 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/02 12:41:04 INFO SparkContext: Java version 11.0.27
+26/12/02 12:41:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Traceback (most recent call last):
+  File "/app/silver_gold_etl_solar.py", line 643, in <module>
+    run_etl(args.execution_date, args.write, args.report_path)
+  File "/app/silver_gold_etl_solar.py", line 501, in run_etl
+    SparkSession.builder.appName("SolarSilverGoldETL")
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/session.py", line 497, in getOrCreate
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 515, in getOrCreate
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 203, in __init__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 296, in _do_init
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 421, in _initialize_context
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1587, in __call__
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.
+: org.apache.hadoop.security.KerberosAuthException: failure to login: javax.security.auth.login.LoginException: java.lang.NullPointerException: invalid null input: name
+	at jdk.security.auth/com.sun.security.auth.UnixPrincipal.<init>(Unknown Source)
+	at jdk.security.auth/com.sun.security.auth.module.UnixLoginModule.login(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext.invoke(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.login.LoginContext.invokePriv(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext.login(Unknown Source)
+	at org.apache.hadoop.security.UserGroupInformation$HadoopLoginContext.login(UserGroupInformation.java:2065)
+	at org.apache.hadoop.security.UserGroupInformation.doSubjectLogin(UserGroupInformation.java:1975)
+	at org.apache.hadoop.security.UserGroupInformation.createLoginUser(UserGroupInformation.java:719)
+	at org.apache.hadoop.security.UserGroupInformation.getLoginUser(UserGroupInformation.java:669)
+	at org.apache.hadoop.security.UserGroupInformation.getCurrentUser(UserGroupInformation.java:579)
+	at org.apache.spark.util.Utils$.$anonfun$getCurrentUserName$1(Utils.scala:2416)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.util.Utils$.getCurrentUserName(Utils.scala:2416)
+	at org.apache.spark.SparkContext.<init>(SparkContext.scala:329)
+	at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:238)
+	at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+	at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+	at org.apache.hadoop.security.UserGroupInformation.doSubjectLogin(UserGroupInformation.java:1986)
+	at org.apache.hadoop.security.UserGroupInformation.createLoginUser(UserGroupInformation.java:719)
+	at org.apache.hadoop.security.UserGroupInformation.getLoginUser(UserGroupInformation.java:669)
+	at org.apache.hadoop.security.UserGroupInformation.getCurrentUser(UserGroupInformation.java:579)
+	at org.apache.spark.util.Utils$.$anonfun$getCurrentUserName$1(Utils.scala:2416)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.util.Utils$.getCurrentUserName(Utils.scala:2416)
+	at org.apache.spark.SparkContext.<init>(SparkContext.scala:329)
+	at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:238)
+	at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+	at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: javax.security.auth.login.LoginException: java.lang.NullPointerException: invalid null input: name
+	at jdk.security.auth/com.sun.security.auth.UnixPrincipal.<init>(Unknown Source)
+	at jdk.security.auth/com.sun.security.auth.module.UnixLoginModule.login(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext.invoke(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.login.LoginContext.invokePriv(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext.login(Unknown Source)
+	at org.apache.hadoop.security.UserGroupInformation$HadoopLoginContext.login(UserGroupInformation.java:2065)
+	at org.apache.hadoop.security.UserGroupInformation.doSubjectLogin(UserGroupInformation.java:1975)
+	at org.apache.hadoop.security.UserGroupInformation.createLoginUser(UserGroupInformation.java:719)
+	at org.apache.hadoop.security.UserGroupInformation.getLoginUser(UserGroupInformation.java:669)
+	at org.apache.hadoop.security.UserGroupInformation.getCurrentUser(UserGroupInformation.java:579)
+	at org.apache.spark.util.Utils$.$anonfun$getCurrentUserName$1(Utils.scala:2416)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.util.Utils$.getCurrentUserName(Utils.scala:2416)
+	at org.apache.spark.SparkContext.<init>(SparkContext.scala:329)
+	at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(Unknown Source)
+	at java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:238)
+	at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+	at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+	at java.base/javax.security.auth.login.LoginContext.invoke(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext$4.run(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.login.LoginContext.invokePriv(Unknown Source)
+	at java.base/javax.security.auth.login.LoginContext.login(Unknown Source)
+	at org.apache.hadoop.security.UserGroupInformation$HadoopLoginContext.login(UserGroupInformation.java:2065)
+	at org.apache.hadoop.security.UserGroupInformation.doSubjectLogin(UserGroupInformation.java:1975)
+	... 20 more
+
+26/12/02 12:41:04 INFO ShutdownHookManager: Shutdown hook called
+26/12/02 12:41:04 INFO ShutdownHookManager: Deleting directory /tmp/spark-1a6a52f7-52a6-4034-9b28-45b73e851105

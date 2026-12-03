@@ -1,0 +1,15 @@
+# Data Black Box - dashboard provider (owner: Menna)
+apiVersion: 1
+
+providers:
+  - name: data-black-box
+    orgId: 1
+    folder: Data Black Box
+    folderUid: data-black-box
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

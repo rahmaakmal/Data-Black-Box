@@ -1,0 +1,1885 @@
+{
+  "uid": "dbb-incidents",
+  "title": "Data Black Box · 02 Incidents & Root Cause",
+  "description": "Incidents, RCA evidence, downstream impact, audit trail, alerts and fault drills (Sara + Menna).",
+  "tags": [
+    "data-black-box",
+    "incidents",
+    "rca"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "fiscalYearStartMonth": 0,
+  "liveNow": false,
+  "templating": {
+    "list": [
+      {
+        "name": "incident",
+        "label": "Incident",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "dbb-postgres"
+        },
+        "query": "SELECT incident_id AS __value, '#' || incident_id || ' ' || left(title, 70) AS __text FROM obs.incidents ORDER BY incident_id DESC LIMIT 300",
+        "definition": "SELECT incident_id AS __value, '#' || incident_id || ' ' || left(title, 70) AS __text FROM obs.incidents ORDER BY incident_id DESC LIMIT 300",
+        "refresh": 2,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "hide": 0,
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "dbb-postgres"
+        },
+        "query": "SELECT unnest(ARRAY['open','acknowledged','investigating','resolved','suppressed'])",
+        "definition": "SELECT unnest(ARRAY['open','acknowledged','investigating','resolved','suppressed'])",
+        "refresh": 2,
+        "sort": 0,
+        "multi": true,
+        "includeAll": true,
+        "hide": 0,
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "name": "origin",
+        "label": "Origin",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "dbb-postgres"
+        },
+        "query": "SELECT unnest(ARRAY['pipeline','drill'])",
+        "definition": "SELECT unnest(ARRAY['pipeline','drill'])",
+        "refresh": 2,
+        "sort": 0,
+        "multi": true,
+        "includeAll": true,
+        "hide": 0,
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      },
+      {
+        "name": "Injected faults",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "dbb-postgres"
+        },
+        "enable": true,
+        "iconColor": "purple",
+        "target": {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT time, time_end AS timeend, text, tags FROM obs.v_fault_annotations WHERE $__timeFilter(time) OR (time < $__timeTo() AND time_end > $__timeFrom())"
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [
+        "data-black-box"
+      ],
+      "targetBlank": false,
+      "title": "Data Black Box",
+      "type": "dashboards"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Incident overview",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Open incidents",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM obs.incidents WHERE status IN ('open','acknowledged','investigating')"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Open critical / high",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM obs.incidents WHERE status IN ('open','acknowledged','investigating') AND severity IN ('critical','high')"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Opened in time range",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM obs.incidents WHERE $__timeFilter(first_seen_at)"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Resolved in time range",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM obs.incidents WHERE status='resolved' AND $__timeFilter(resolved_at)"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Mean time to resolve",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT COALESCE(avg(EXTRACT(EPOCH FROM resolved_at - first_seen_at)), 0) AS mttr FROM obs.incidents WHERE status='resolved' AND $__timeFilter(resolved_at)"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Alerts pending delivery",
+      "description": "Telegram notifications waiting in Sara's outbox.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM obs.notification_outbox WHERE status IN ('pending','processing')"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Incidents (click an ID to inspect it below)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT incident_id, title, severity, status, root_dataset, evidence_score, occurrence_count, impacted_datasets, origin, drill_scenario, first_seen_at, last_seen_at, resolved_at FROM obs.v_incident_overview WHERE ($__timeFilter(last_seen_at) OR status IN ('open','acknowledged','investigating')) AND status IN (${status:sqlstring}) AND origin IN (${origin:sqlstring}) ORDER BY (status IN ('open','acknowledged','investigating')) DESC, severity_rank DESC, last_seen_at DESC LIMIT 300"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "color": "dark-red",
+                        "index": 0
+                      },
+                      "high": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "medium": {
+                        "color": "orange",
+                        "index": 2
+                      },
+                      "low": {
+                        "color": "yellow",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "incident_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Inspect incident ${__value.raw}",
+                    "url": "/d/dbb-incidents/?var-incident=${__value.raw}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Incidents opened by severity",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('hour', first_seen_at) AS time, severity AS metric, count(*) AS value FROM obs.incidents WHERE $__timeFilter(first_seen_at) GROUP BY 1,2 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 2,
+            "fillOpacity": 60,
+            "pointSize": 5,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "barAlignment": 0
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "critical"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "dark-red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "high"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "medium"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "low"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Incidents by root dataset (time range)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT root_dataset AS metric, count(*) AS value FROM obs.v_incident_overview WHERE $__timeFilter(first_seen_at) GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-YlRd"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Selected incident: $incident",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "Incident summary",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT incident_id, title, severity, status, root_dataset, evidence_score, occurrence_count, evidence_count, impacted_datasets, origin, fault_key, round(open_minutes::numeric,1) AS open_minutes, first_seen_at, resolved_at FROM obs.v_incident_overview WHERE incident_id = NULLIF('${incident:raw}', '')::bigint"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "color": "dark-red",
+                        "index": 0
+                      },
+                      "high": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "medium": {
+                        "color": "orange",
+                        "index": 2
+                      },
+                      "low": {
+                        "color": "yellow",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Evidence (anomaly snapshots)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT ia.detected_at, ia.source_run_id AS run_id, d.name AS dataset, ia.check_type, ia.column_name, ia.severity, ia.expected, ia.actual, ia.relationship_type, ia.is_current FROM obs.incident_anomalies ia JOIN obs.datasets d ON d.dataset_id = ia.source_dataset_id WHERE ia.incident_id = NULLIF('${incident:raw}', '')::bigint ORDER BY ia.detected_at DESC"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "color": "dark-red",
+                        "index": 0
+                      },
+                      "high": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "medium": {
+                        "color": "orange",
+                        "index": 2
+                      },
+                      "low": {
+                        "color": "yellow",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "Root-cause candidates (latest RCA assessment)",
+      "description": "Upstream datasets with anomalies in the same run, scored by Sara's RCA engine. Empty means the incident dataset itself is the most upstream evidence.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 29,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "WITH a AS (SELECT assessment_id, run_id, created_at FROM obs.incident_rca_assessments WHERE incident_id = NULLIF('${incident:raw}', '')::bigint ORDER BY created_at DESC, assessment_id DESC LIMIT 1) SELECT c.evidence_rank AS rank, c.dataset_name, c.evidence_score, c.depth, c.max_severity, array_to_string(c.check_types, ', ') AS checks, c.run_anomaly_count AS anomalies, a.run_id FROM a JOIN obs.incident_rca_candidates c USING (assessment_id) ORDER BY c.evidence_rank"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Downstream impact",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT ii.impact_depth AS depth, d.name AS dataset, d.layer, ii.physical_status, ii.lineage_path::text AS lineage_path, ii.impact_reason, ii.calculated_at FROM obs.incident_impact ii JOIN obs.datasets d ON d.dataset_id = ii.dataset_id WHERE ii.incident_id = NULLIF('${incident:raw}', '')::bigint ORDER BY ii.impact_depth, d.name"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 16,
+      "type": "table",
+      "title": "Status history (audit trail)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 37,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT changed_at, previous_status, new_status, changed_by, change_reason FROM obs.incident_status_history WHERE incident_id = NULLIF('${incident:raw}', '')::bigint ORDER BY changed_at, status_history_id"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "new_status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 17,
+      "type": "row",
+      "title": "Alerts (Telegram outbox)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 18,
+      "type": "piechart",
+      "title": "Notification status",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 46,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT status AS metric, count(*) AS value FROM obs.notification_outbox WHERE $__timeFilter(created_at) GROUP BY 1"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "pieType": "donut",
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value"
+          ],
+          "showLegend": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "transformations": []
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Recent notifications",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 46,
+        "w": 18,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT created_at, incident_id, event_type, recipient_key, status, attempt_count, sent_at, left(last_error, 120) AS last_error FROM obs.notification_outbox WHERE $__timeFilter(created_at) ORDER BY created_at DESC LIMIT 100"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 20,
+      "type": "row",
+      "title": "Fault lab (controlled drills by the Fault Injector)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 54,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 21,
+      "type": "table",
+      "title": "Injected faults",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "dbb-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 55,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "dbb-postgres"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT injected_at, fault_key, scenario, fault_type, dataset_name, mode, affected_rows, status, evaluation->>'verdict' AS verdict, evaluation->>'detection' AS detection, evaluation->>'root_cause' AS root_cause, evaluation->>'recovery' AS recovery, reset_at, injected_by FROM obs.fault_injections WHERE $__timeFilter(injected_at) OR status <> 'reset' ORDER BY injected_at DESC LIMIT 100"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "verdict"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "open": {
+                        "color": "red",
+                        "index": 0
+                      },
+                      "acknowledged": {
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "investigating": {
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "resolved": {
+                        "color": "green",
+                        "index": 3
+                      },
+                      "suppressed": {
+                        "color": "text",
+                        "index": 4
+                      },
+                      "active": {
+                        "color": "red",
+                        "index": 5
+                      },
+                      "reset": {
+                        "color": "green",
+                        "index": 6
+                      },
+                      "reset_partial": {
+                        "color": "orange",
+                        "index": 7
+                      },
+                      "PASS": {
+                        "color": "green",
+                        "index": 8
+                      },
+                      "FAIL": {
+                        "color": "red",
+                        "index": 9
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 10
+                      },
+                      "sent": {
+                        "color": "green",
+                        "index": 11
+                      },
+                      "dead": {
+                        "color": "red",
+                        "index": 12
+                      },
+                      "processing": {
+                        "color": "blue",
+                        "index": 13
+                      },
+                      "cancelled": {
+                        "color": "text",
+                        "index": 14
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    }
+  ]
+}
